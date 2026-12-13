@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+    --color-background: #f5faff;
+
+    --color-primary: #1c75bc;
+    --color-primary-50: #E6F2FF;
+    --color-primary-100: #B8DAFE;
+    --color-primary-200: #8AC2F6;
+    --color-primary-300: #5CA9E9;
+    --color-primary-400: #388FD5;
+    --color-primary-500: #1C75BC;
+    --color-primary-600: #1165A9;
+    --color-primary-700: #095693;
+    --color-primary-800: #02457B;
+    --color-primary-900: #003561;
+    --color-primary-950: #002444;
+
+    --color-secondary: #33c8b4;
+}
