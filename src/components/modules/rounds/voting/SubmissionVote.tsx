@@ -7,8 +7,8 @@ import TTInput from "../../../primitives/TTInput.tsx";
 import ScoreSelector from "../../../primitives/ScoreSelector.tsx";
 import {useBreakpoints} from "../../../../hooks/useBreakpoints.ts";
 import {cn} from "../../../../utils/styleUtils.ts";
-import {IoMusicalNotes} from "react-icons/io5";
 import TTCard from "../../../primitives/TTCard.tsx";
+import EmbedPlaceholder from "../../../embeds/EmbedPlaceholder.tsx";
 
 interface Props {
   submission: Submission;
@@ -24,11 +24,6 @@ export default function SubmissionVote({ submission, comment, onChangeComment }:
     return getMusicPlatform(submission.platform) ?? platformYouTube;
   }, [submission.platform]);
 
-  const embedSize = React.useMemo(() => {
-    if (platform?.key === "spotify") return { width: 288, height: 152 };
-    return { width: 288, height: 162 };
-  }, [platform?.key]);
-
   return (
     <TTCard
       direction={isMobile ? "column" : "row"}
@@ -41,22 +36,15 @@ export default function SubmissionVote({ submission, comment, onChangeComment }:
       )}
     >
       {!!submission?.media_id && platform.key === "youtube" && (
-        <EmbedYouTube embedId={submission.media_id ?? ""} {...embedSize} />
+        <EmbedYouTube embedId={submission.media_id ?? ""} />
       )}
 
       {!!submission?.media_id && platform.key === "spotify" && (
-        <EmbedSpotify embedId={submission.media_id ?? ""} {...embedSize} />
+        <EmbedSpotify embedId={submission.media_id ?? ""} />
       )}
 
       {(!submission?.media_id || !platform?.key) && (
-        <div
-          className="row justify-center items-center rounded-xl"
-          style={{
-            background: "linear-gradient(45deg, #1C75BC, #33C8B4)",
-            ...embedSize,
-          }}>
-          <IoMusicalNotes size={64} color="white" />
-        </div>
+        <EmbedPlaceholder />
       )}
 
       <div className="column w-full min-w-3xs flex-1 gap-4 justify-between pb-1">

@@ -7,6 +7,8 @@ import UIVoting from "../components/modules/ui/UIVoting.tsx";
 import TTButton from "../components/primitives/TTButton.tsx";
 import UIReview from "../components/modules/ui/UIReview.tsx";
 import UIResults from "../components/modules/ui/UIResults.tsx";
+import {cn} from "../utils/styleUtils.ts";
+import {useBreakpoints} from "../hooks/useBreakpoints.ts";
 
 type RoundTab = "submit" | "vote" | "review" | "results";
 const roundTabs: RoundTab[] = ["submit", "vote", "review", "results"];
@@ -14,8 +16,10 @@ const roundTabs: RoundTab[] = ["submit", "vote", "review", "results"];
 function PageUI() {
   const [roundTab, setRoundTab] = React.useState<RoundTab>("submit");
 
+  const { isMobile } = useBreakpoints();
+
   return (
-    <div className="column w-full p-2 gap-8">
+    <div className={cn("column w-full gap-8", { "p-2": !isMobile })}>
       <h3 className="text-primary">Interface Design</h3>
 
       <UIBasic />
@@ -24,7 +28,7 @@ function PageUI() {
       <hr className="w-full text-gray-600" />
 
       <div className="column w-full gap-4">
-        <div className="row w-full items-center gap-4">
+        <div className="row w-full items-center gap-4 flex-wrap">
           {roundTabs.map((tab) => {
             return (
               <TTButton

@@ -1,8 +1,17 @@
-import type {Submission, Vote} from "../../../../models/types/tables.ts";
-import {cn} from "../../../../utils/styleUtils.ts";
-import {useBreakpoints} from "../../../../hooks/useBreakpoints.ts";
+import type { Submission, Vote } from "../../../../models/types/tables.ts";
+import { cn } from "../../../../utils/styleUtils.ts";
+import { useBreakpoints } from "../../../../hooks/useBreakpoints.ts";
 import TTCard from "../../../primitives/TTCard.tsx";
 import React from "react";
+import EmbedYouTube from "../../../embeds/EmbedYouTube.tsx";
+import EmbedSpotify from "../../../embeds/EmbedSpotify.tsx";
+import EmbedPlaceholder from "../../../embeds/EmbedPlaceholder.tsx";
+import { getMusicPlatform, platformYouTube } from "../../../../models/types/MusicPlatform.ts";
+import TTAvatar from "../../../primitives/TTAvatar.tsx";
+import { MOCK_USERS } from "../../../../models/mockData/mockUsers.ts";
+import { findUser } from "../../../../utils/dataUtils.ts";
+import SubmissionResultVotes from "./SubmissionResultVotes.tsx";
+import { FaArrowUp } from "react-icons/fa";
 
 interface Props {
   submission: Submission & { votes?: Vote[], score?: number };
@@ -10,12 +19,15 @@ interface Props {
 }
 export default function SubmissionResult({ submission, placement }: Props) {
   const { isMobile } = useBreakpoints();
-  
-  const comments = React.useMemo(() => {
-    return (submission.votes ?? [])
-      .map((vote) => vote?.comment)
-      .filter((com) => typeof com === "string" && (com.trim()).length > 0) as string[];
-  }, [submission]);
+  const tournamentUsers = React.useMemo(() => MOCK_USERS, []);
+
+  const platform = React.useMemo(() => {
+    return getMusicPlatform(submission.platform) ?? platformYouTube;
+  }, [submission.platform]);
+
+  const submitter = React.useMemo(() => {
+    return findUser(submission.user_id, tournamentUsers);
+  }, [submission, tournamentUsers]);
 
   const placementStyles: React.CSSProperties = React.useMemo(() => {
     switch (placement) {
@@ -54,7 +66,7 @@ export default function SubmissionResult({ submission, placement }: Props) {
     <TTCard
       direction={isMobile ? "column" : "row"}
       className={cn(
-        "w-full min-h-32 border-b-5",
+        "w-full min-h-32",
         {
           "pr-4": !isMobile,
           "pr-3": isMobile,
@@ -65,9 +77,49 @@ export default function SubmissionResult({ submission, placement }: Props) {
         ...placementStyles,
       }}
     >
-      <p>{placement}: </p>
-      <p>{submission.score}</p>
-      <p>{comments.length}</p>
+      {!!submission?.media_id && platform.key === "youtube" && (
+        <EmbedYouTube embedId={submission.media_id ?? ""} />
+      )}
+
+      {!!submission?.media_id && platform.key === "spotify" && (
+        <EmbedSpotify embedId={submission.media_id ?? ""} />
+      )}
+
+      {(!submission?.media_id || !platform?.key) && (
+        <EmbedPlaceholder />
+      )}
+
+      <div className="column w-full flex-1 gap-2">
+        <div className="row w-full justify-between">
+          <div className="row w-full flex-1 justify-start items-center gap-2">
+            <h2 className="w-max text-2xl">#{placement}</h2>
+
+            {!!submitter && (
+              <div className="row w-max items-center gap-1">
+                <TTAvatar user={submitter} className="w-6 h-6 text-xs" />
+                <p>{submitter.name}</p>
+              </div>
+            )}
+          </div>
+
+          <div className="row w-max gap-1 items-center justify-end">
+            <h3 className="w-full min-w-max flex-1 text-end">
+              {(submission.score ?? 0).toLocaleString("en-US")}
+            </h3>
+
+            <FaArrowUp size={16} className="w-4 h-4 text-green-700 shrink-0 grow-0" />
+          </div>
+        </div>
+
+
+        {!!submission.comment?.length && (
+          <p className="text-sm leading-tight">{submission.comment}</p>
+        )}
+
+        {(submission?.votes?.length ?? 0) > 0 && (
+          <SubmissionResultVotes votes={submission.votes} />
+        )}
+      </div>
     </TTCard>
   )
 }
