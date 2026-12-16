@@ -4,19 +4,31 @@ import appCss from "../styles/index.css?url";
 import themeCss from "../styles/theme.css?url";
 import layoutCss from "../styles/layout.css?url";
 import typographyCss from "../styles/typography.css?url";
+import {useBreakpoints} from "../hooks/useBreakpoints.ts";
+import {cn} from "../utils/styleUtils.ts";
 
-const RootLayout = () => (
-  <div className="w-screen min-h-screen h-max">
-    <HeadContent />
-    <Header />
-    <div
-      className="w-screen max-w-270 mt-16 mx-auto h-max pt-4 px-4 pb-8"
-      style={{ minHeight: "calc(100vh - 4rem)" }}
-    >
-      <Outlet />
+function RootLayout(){
+  const { isMobile } = useBreakpoints();
+
+  return (
+    <div className="w-screen min-h-screen h-max">
+      <HeadContent />
+      <Header />
+      <div
+        className={cn(
+          "w-screen max-w-270 mt-16 mx-auto h-max pt-4 pb-8",
+          {
+            "px-4": !isMobile,
+            "px-2": isMobile,
+          },
+        )}
+        style={{ minHeight: "calc(100vh - 4rem)" }}
+      >
+        <Outlet />
+      </div>
     </div>
-  </div>
-)
+  )
+}
 
 export const Route = createRootRoute({
   component: RootLayout,

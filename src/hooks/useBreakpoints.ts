@@ -14,10 +14,16 @@ export function useBreakpoints() {
       hasSetListener.current = true;
       if (typeof window !== "undefined") {
         window.addEventListener("resize", () => {
-          setWidth(window.innerWidth);
+          setWidth(window.outerWidth);
         });
-        setWidth(window.innerWidth);
+        setWidth(window.outerWidth);
       }
+    }
+    return () => {
+      window.removeEventListener("resize", () => {
+        setWidth(window.outerWidth);
+      });
+      hasSetListener.current = false;
     }
   }, []);
 

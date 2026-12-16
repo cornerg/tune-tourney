@@ -39,8 +39,8 @@ export type TourneyUser = {
 export type User = {
   id: string;
   created_at: string;
-  name: string;
-  avatar: string;
+  name?: string | null;
+  avatar?: string | null;
 }
 
 export type Vote = {
