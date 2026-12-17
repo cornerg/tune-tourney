@@ -9,5 +9,5 @@ export default function UITypography() {
       <h4>Subheading</h4>
       <p>body text</p>
     </TTCard>
-  )
+  );
 }

@@ -8,8 +8,14 @@ export default function UIVoting() {
   return (
     <div className="column w-full gap-4">
       {submissions.map((sub, i) => {
-        return <SubmissionVote key={`submission-${i}`} submission={sub} onChangeComment={(val) => console.log(val)} />
+        return (
+          <SubmissionVote
+            key={`submission-${i}`}
+            submission={sub}
+            onChangeComment={(val) => console.log(val)}
+          />
+        );
       })}
     </div>
-  )
+  );
 }

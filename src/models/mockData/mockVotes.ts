@@ -41,7 +41,8 @@ export const MOCK_VOTES: Vote[] = [
     id: "e",
     created_at: Date.now().toString(),
     score: 9,
-    comment: "I'm gonna post a really long comment here just because I think it'd be funny and I need to test because I know someone will try and do something stupid like this.",
+    comment:
+      "I'm gonna post a really long comment here just because I think it'd be funny and I need to test because I know someone will try and do something stupid like this.",
     user_id: "ghi-789",
     submission_id: "def-456",
     round_id: "abc-123",
@@ -82,4 +83,4 @@ export const MOCK_VOTES: Vote[] = [
     submission_id: "ghi-789",
     round_id: "abc-123",
   },
-]
+];

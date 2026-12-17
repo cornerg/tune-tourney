@@ -1,4 +1,3 @@
-
 export default function Header() {
   return (
     <header
@@ -7,5 +6,5 @@ export default function Header() {
     >
       <h2>Tune Tourney</h2>
     </header>
-  )
+  );
 }

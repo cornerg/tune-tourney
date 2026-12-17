@@ -6,7 +6,10 @@ import React from "react";
 import EmbedYouTube from "../../../embeds/EmbedYouTube.tsx";
 import EmbedSpotify from "../../../embeds/EmbedSpotify.tsx";
 import EmbedPlaceholder from "../../../embeds/EmbedPlaceholder.tsx";
-import { getMusicPlatform, platformYouTube } from "../../../../models/types/MusicPlatform.ts";
+import {
+  getMusicPlatform,
+  platformYouTube,
+} from "../../../../models/types/MusicPlatform.ts";
 import TTAvatar from "../../../primitives/TTAvatar.tsx";
 import { MOCK_USERS } from "../../../../models/mockData/mockUsers.ts";
 import { findUser } from "../../../../utils/dataUtils.ts";
@@ -14,7 +17,7 @@ import SubmissionResultVotes from "./SubmissionResultVotes.tsx";
 import { FaArrowUp } from "react-icons/fa";
 
 interface Props {
-  submission: Submission & { votes?: Vote[], score?: number };
+  submission: Submission & { votes?: Vote[]; score?: number };
   placement: number;
 }
 export default function SubmissionResult({ submission, placement }: Props) {
@@ -65,13 +68,10 @@ export default function SubmissionResult({ submission, placement }: Props) {
   return (
     <TTCard
       direction={isMobile ? "column" : "row"}
-      className={cn(
-        "w-full min-h-32",
-        {
-          "pr-4": !isMobile,
-          "pr-3": isMobile,
-        },
-      )}
+      className={cn("w-full min-h-32", {
+        "pr-4": !isMobile,
+        "pr-3": isMobile,
+      })}
       style={{
         boxShadow: `2px 3px rgba(0, 0, 0, 0.3)`,
         ...placementStyles,
@@ -85,9 +85,7 @@ export default function SubmissionResult({ submission, placement }: Props) {
         <EmbedSpotify embedId={submission.media_id ?? ""} />
       )}
 
-      {(!submission?.media_id || !platform?.key) && (
-        <EmbedPlaceholder />
-      )}
+      {(!submission?.media_id || !platform?.key) && <EmbedPlaceholder />}
 
       <div className="column w-full flex-1 gap-2">
         <div className="row w-full justify-between">
@@ -107,10 +105,12 @@ export default function SubmissionResult({ submission, placement }: Props) {
               {(submission.score ?? 0).toLocaleString("en-US")}
             </h3>
 
-            <FaArrowUp size={16} className="w-4 h-4 text-green-700 shrink-0 grow-0" />
+            <FaArrowUp
+              size={16}
+              className="w-4 h-4 text-green-700 shrink-0 grow-0"
+            />
           </div>
         </div>
-
 
         {!!submission.comment?.length && (
           <p className="text-sm leading-tight">{submission.comment}</p>
@@ -121,5 +121,5 @@ export default function SubmissionResult({ submission, placement }: Props) {
         )}
       </div>
     </TTCard>
-  )
+  );
 }

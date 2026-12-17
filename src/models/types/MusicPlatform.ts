@@ -6,7 +6,7 @@ export type MusicPlatform = {
   label: string;
   pattern: RegExp;
   urlTemplate: string;
-}
+};
 
 export const platformYouTube: MusicPlatform = {
   key: "youtube",
@@ -37,5 +37,5 @@ export const allMusicPlatforms: MusicPlatform[] = [
 export function getMusicPlatform(
   key: string | null | undefined,
 ): MusicPlatform | undefined {
-  return allMusicPlatforms.find(platform => platform.key === key);
+  return allMusicPlatforms.find((platform) => platform.key === key);
 }

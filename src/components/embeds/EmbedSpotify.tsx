@@ -5,9 +5,15 @@ type Props = {
   embedId: string;
   width?: number;
   height?: number;
-} & Omit<React.HTMLProps<HTMLDivElement>, "width" | "height">
+} & Omit<React.HTMLProps<HTMLDivElement>, "width" | "height">;
 
-export default function EmbedSpotify({ embedId, width = 288, height = 152, className, ...props }: Props) {
+export default function EmbedSpotify({
+  embedId,
+  width = 288,
+  height = 152,
+  className,
+  ...props
+}: Props) {
   return (
     <div
       className={cn(
@@ -15,7 +21,8 @@ export default function EmbedSpotify({ embedId, width = 288, height = 152, class
         className,
       )}
       style={{ width: `${width + 4}px`, height: `${height + 4}px` }}
-      {...props}>
+      {...props}
+    >
       <iframe
         data-testid="embed-iframe"
         src={`https://open.spotify.com/embed/track/${embedId}?utm_source=generator`}
@@ -23,7 +30,8 @@ export default function EmbedSpotify({ embedId, width = 288, height = 152, class
         height={height.toString()}
         allowFullScreen
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"></iframe>
+        loading="lazy"
+      ></iframe>
     </div>
   );
 }

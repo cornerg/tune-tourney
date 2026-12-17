@@ -1,12 +1,19 @@
 import * as React from "react";
-import {cn} from "../../utils/styleUtils.ts";
+import { cn } from "../../utils/styleUtils.ts";
 
 interface Props extends React.HTMLAttributes<HTMLButtonElement> {
   disabled?: boolean;
   height?: number;
   buttonType?: "primary" | "secondary" | "red";
 }
-export default function TTButton({ buttonType = "primary", disabled, height, className, style, ...props }: Props) {
+export default function TTButton({
+  buttonType = "primary",
+  disabled,
+  height,
+  className,
+  style,
+  ...props
+}: Props) {
   const [isHovered, setIsHovered] = React.useState<boolean>(false);
   const [isFocused, setIsFocused] = React.useState<boolean>(false);
 
@@ -16,7 +23,9 @@ export default function TTButton({ buttonType = "primary", disabled, height, cla
   React.useEffect(() => {
     if (!areListenersSet.current && buttonRef.current) {
       areListenersSet.current = true;
-      buttonRef.current.addEventListener("mouseenter", () => setIsHovered(true));
+      buttonRef.current.addEventListener("mouseenter", () =>
+        setIsHovered(true),
+      );
       buttonRef.current.addEventListener("mouseleave", () => {
         setIsHovered(false);
         setIsFocused(false);
@@ -53,13 +62,16 @@ export default function TTButton({ buttonType = "primary", disabled, height, cla
       className={cn(
         "row justify-center items-center px-2 py-1 min-h-8 rounded-md border-2 border-b-4 font-bold",
         {
-          "bg-primary-500 border-primary-900 border-t-primary-600 border-l-primary-600 text-white": buttonType === "primary",
-          "bg-white border-gray-400 border-t-gray-300 border-l-gray-300 text-gray-500 font-medium": buttonType === "secondary",
-          "bg-red-500 border-red-900 border-t-red-600 border-l-red-600 text-white": buttonType === "red",
+          "bg-primary-500 border-primary-900 border-t-primary-600 border-l-primary-600 text-white":
+            buttonType === "primary",
+          "bg-white border-gray-400 border-t-gray-300 border-l-gray-300 text-gray-500 font-medium":
+            buttonType === "secondary",
+          "bg-red-500 border-red-900 border-t-red-600 border-l-red-600 text-white":
+            buttonType === "red",
           "cursor-pointer": !disabled,
           "opacity-33": disabled,
         },
-        className
+        className,
       )}
       style={{
         boxShadow: `2px ${shadowOffset} rgba(0, 0, 0, ${buttonType === "secondary" ? "0.15" : "0.3"})`,
@@ -70,5 +82,5 @@ export default function TTButton({ buttonType = "primary", disabled, height, cla
       }}
       {...props}
     />
-  )
+  );
 }

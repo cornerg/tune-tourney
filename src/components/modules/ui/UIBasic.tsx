@@ -15,11 +15,22 @@ export default function UIBasic() {
   return (
     <div className="row w-full justify-start gap-4 flex-wrap">
       <TTInput className="w-48" placeholder="Name..." />
-      <TTSelect className="w-48" items={selectItems} value={selectValue} onChange={(val) => setSelectValue(val)} />
+      <TTSelect
+        className="w-48"
+        items={selectItems}
+        value={selectValue}
+        onChange={(val) => setSelectValue(val)}
+      />
       <TTButton className="w-28">ENTER</TTButton>
-      <TTButton buttonType="secondary" className="w-28">CANCEL</TTButton>
-      <TTButton buttonType="red" className="w-28">DELETE</TTButton>
-      <TTButton className="w-28" disabled={true}>ENTER</TTButton>
+      <TTButton buttonType="secondary" className="w-28">
+        CANCEL
+      </TTButton>
+      <TTButton buttonType="red" className="w-28">
+        DELETE
+      </TTButton>
+      <TTButton className="w-28" disabled={true}>
+        ENTER
+      </TTButton>
     </div>
-  )
+  );
 }

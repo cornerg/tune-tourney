@@ -8,7 +8,7 @@ export type Round = {
   description: string | null;
   status: RoundStatusIndex;
   tourney_id?: string | null;
-}
+};
 
 export type Submission = {
   id: string;
@@ -18,7 +18,7 @@ export type Submission = {
   round_id?: string;
   comment?: string;
   platform?: MusicPlatformKey;
-}
+};
 
 export type Tourney = {
   id: string;
@@ -26,7 +26,7 @@ export type Tourney = {
   title: string;
   description: string;
   round_count: number;
-}
+};
 
 export type TourneyUser = {
   id: string;
@@ -34,14 +34,14 @@ export type TourneyUser = {
   is_owner: boolean;
   tourney_id?: string;
   user_id?: string;
-}
+};
 
 export type User = {
   id: string;
   created_at: string;
   name?: string | null;
   avatar?: string | null;
-}
+};
 
 export type Vote = {
   id: string;
@@ -51,4 +51,4 @@ export type Vote = {
   user_id?: string | null;
   submission_id?: string;
   round_id?: string;
-}
+};

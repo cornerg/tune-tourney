@@ -8,10 +8,8 @@ export default function UIReview() {
   return (
     <div className="row w-full gap-4 flex-wrap">
       {submissions.map((sub) => {
-        return (
-          <SubmissionReview key={sub.id} submission={sub} />
-        )
+        return <SubmissionReview key={sub.id} submission={sub} />;
       })}
     </div>
-  )
+  );
 }

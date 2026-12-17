@@ -8,7 +8,7 @@ export const MOCK_SUBMISSIONS: Submission[] = [
     user_id: "abc-123",
     round_id: "abc-123",
     comment: "I love The Noble Demon's work!",
-    platform: "youtube"
+    platform: "youtube",
   },
   {
     id: "def-456",
@@ -25,5 +25,5 @@ export const MOCK_SUBMISSIONS: Submission[] = [
     user_id: "ghi-789",
     round_id: "abc-123",
     platform: "youtube",
-  }
+  },
 ];

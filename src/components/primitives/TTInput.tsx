@@ -1,7 +1,13 @@
 import * as React from "react";
 import { cn } from "../../utils/styleUtils.ts";
 
-export default function TTInput({ className, style, placeholder, value, ...props }: React.HTMLProps<HTMLInputElement>) {
+export default function TTInput({
+  className,
+  style,
+  placeholder,
+  value,
+  ...props
+}: React.HTMLProps<HTMLInputElement>) {
   const [isHovered, setIsHovered] = React.useState<boolean>(false);
   const [isFocused, setIsFocused] = React.useState<boolean>(false);
 
@@ -12,12 +18,14 @@ export default function TTInput({ className, style, placeholder, value, ...props
     if (!areListenersSet.current && inputRef.current) {
       areListenersSet.current = true;
       inputRef.current.addEventListener("mouseenter", () => setIsHovered(true));
-      inputRef.current.addEventListener("mouseleave", () => setIsHovered(false));
+      inputRef.current.addEventListener("mouseleave", () =>
+        setIsHovered(false),
+      );
       inputRef.current.addEventListener("focus", () => setIsFocused(true));
       inputRef.current.addEventListener("blur", () => setIsFocused(false));
     }
   }, []);
-  
+
   const shadowColor = React.useMemo(() => {
     if (isFocused) return "#1C75BC4D";
     if (isHovered) return "#2A5C834D";
@@ -40,5 +48,5 @@ export default function TTInput({ className, style, placeholder, value, ...props
       placeholder={placeholder}
       {...props}
     />
-  )
+  );
 }
