@@ -1,6 +1,9 @@
-import type {Submission} from "../../../../models/types/tables.ts";
+import type { Submission } from "../../../../models/types/tables.ts";
 import React from "react";
-import {getMusicPlatform, platformYouTube} from "../../../../models/types/MusicPlatform.ts";
+import {
+  getMusicPlatform,
+  platformYouTube,
+} from "../../../../models/types/MusicPlatform.ts";
 import TTCard from "../../../primitives/TTCard.tsx";
 import EmbedYouTube from "../../../embeds/EmbedYouTube.tsx";
 import EmbedSpotify from "../../../embeds/EmbedSpotify.tsx";
@@ -24,9 +27,7 @@ export default function SubmissionReview({ submission }: Props) {
         <EmbedSpotify embedId={submission.media_id ?? ""} />
       )}
 
-      {(!submission?.media_id || !platform?.key) && (
-        <EmbedPlaceholder />
-      )}
+      {(!submission?.media_id || !platform?.key) && <EmbedPlaceholder />}
     </TTCard>
-  )
+  );
 }

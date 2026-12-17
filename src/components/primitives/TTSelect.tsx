@@ -16,7 +16,14 @@ interface Props {
   className?: string;
   style?: React.CSSProperties;
 }
-export default function TTSelect({ items, value, onChange, placeholder, className, style }: Props) {
+export default function TTSelect({
+  items,
+  value,
+  onChange,
+  placeholder,
+  className,
+  style,
+}: Props) {
   const [isHovered, setIsHovered] = React.useState<boolean>(false);
   const [isFocused, setIsFocused] = React.useState<boolean>(false);
 
@@ -26,8 +33,12 @@ export default function TTSelect({ items, value, onChange, placeholder, classNam
   React.useEffect(() => {
     if (!areListenersSet.current && selectRef.current) {
       areListenersSet.current = true;
-      selectRef.current.addEventListener("mouseenter", () => setIsHovered(true));
-      selectRef.current.addEventListener("mouseleave", () => setIsHovered(false));
+      selectRef.current.addEventListener("mouseenter", () =>
+        setIsHovered(true),
+      );
+      selectRef.current.addEventListener("mouseleave", () =>
+        setIsHovered(false),
+      );
     }
   }, []);
 
@@ -35,14 +46,14 @@ export default function TTSelect({ items, value, onChange, placeholder, classNam
     if (isFocused) return "#1C75BC4D";
     if (isHovered) return "#2A5C834D";
     return "#0000004D";
-  }, [isFocused, isHovered])
+  }, [isFocused, isHovered]);
 
   return (
     <Select.Root value={value} onValueChange={onChange}>
       <Select.Trigger
         ref={selectRef}
         className={cn(
-        "group row min-h-10 justify-between items-center px-2 py-1 text-gray-600 rounded-md border-2 border-b-3 border-primary-800 hover:border-primary-600 outline-none bg-background transition-colors",
+          "group row min-h-10 justify-between items-center px-2 py-1 text-gray-600 rounded-md border-2 border-b-3 border-primary-800 hover:border-primary-600 outline-none bg-background transition-colors",
           {
             "border-primary-500 bg-white": isFocused,
           },
@@ -54,20 +65,20 @@ export default function TTSelect({ items, value, onChange, placeholder, classNam
           ...style,
         }}
       >
-        <Select.Value placeholder={placeholder ?? "Select..."} aria-label={value}>
+        <Select.Value
+          placeholder={placeholder ?? "Select..."}
+          aria-label={value}
+        >
           {value}
         </Select.Value>
         <Select.Icon>
           <FaChevronUp
-            className={cn(
-              "text-primary-800 group-hover:text-primary-600",
-              {
-                "text-primary-500": isFocused,
-              }
-            )}
+            className={cn("text-primary-800 group-hover:text-primary-600", {
+              "text-primary-500": isFocused,
+            })}
             style={{
               transform: `rotate(${isFocused ? "180deg" : "0"})`,
-              transition: "transform 150ms ease"
+              transition: "transform 150ms ease",
             }}
           />
         </Select.Icon>
@@ -86,7 +97,8 @@ export default function TTSelect({ items, value, onChange, placeholder, classNam
             width: "var(--radix-select-trigger-width)",
             maxHeight: "var(--radix-select-content-available-height)",
             boxShadow: "2px 2px #1C75BC4D",
-        }}>
+          }}
+        >
           <Select.ScrollUpButton className="row justify-center items-center h-6 bg-white text-gray-800">
             <FaChevronUp />
           </Select.ScrollUpButton>
@@ -101,7 +113,7 @@ export default function TTSelect({ items, value, onChange, placeholder, classNam
                 >
                   {item.label ?? key ?? ""}
                 </Select.Item>
-              )
+              );
             })}
           </Select.Viewport>
           <Select.ScrollDownButton className="row justify-center items-center h-6 bg-white text-gray-800">
@@ -110,5 +122,5 @@ export default function TTSelect({ items, value, onChange, placeholder, classNam
         </Select.Content>
       </Select.Portal>
     </Select.Root>
-  )
+  );
 }

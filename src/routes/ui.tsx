@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router";
 import React from "react";
 import UIBasic from "../components/modules/ui/UIBasic.tsx";
 import UITypography from "../components/modules/ui/UITypography.tsx";
@@ -7,8 +7,8 @@ import UIVoting from "../components/modules/ui/UIVoting.tsx";
 import TTButton from "../components/primitives/TTButton.tsx";
 import UIReview from "../components/modules/ui/UIReview.tsx";
 import UIResults from "../components/modules/ui/UIResults.tsx";
-import {cn} from "../utils/styleUtils.ts";
-import {useBreakpoints} from "../hooks/useBreakpoints.ts";
+import { cn } from "../utils/styleUtils.ts";
+import { useBreakpoints } from "../hooks/useBreakpoints.ts";
 
 type RoundTab = "submit" | "vote" | "review" | "results";
 const roundTabs: RoundTab[] = ["submit", "vote", "review", "results"];
@@ -39,7 +39,7 @@ function PageUI() {
               >
                 {tab.toUpperCase()}
               </TTButton>
-            )
+            );
           })}
         </div>
 
@@ -49,9 +49,9 @@ function PageUI() {
         {roundTab === "results" && <UIResults />}
       </div>
     </div>
-  )
+  );
 }
 
-export const Route = createFileRoute('/ui')({
+export const Route = createFileRoute("/ui")({
   component: PageUI,
-})
+});

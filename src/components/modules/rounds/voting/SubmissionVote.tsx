@@ -1,12 +1,15 @@
-import type {Submission} from "../../../../models/types/tables.ts";
+import type { Submission } from "../../../../models/types/tables.ts";
 import EmbedYouTube from "../../../embeds/EmbedYouTube.tsx";
 import React from "react";
-import {getMusicPlatform, platformYouTube} from "../../../../models/types/MusicPlatform.ts";
+import {
+  getMusicPlatform,
+  platformYouTube,
+} from "../../../../models/types/MusicPlatform.ts";
 import EmbedSpotify from "../../../embeds/EmbedSpotify.tsx";
 import TTInput from "../../../primitives/TTInput.tsx";
 import ScoreSelector from "../../../primitives/ScoreSelector.tsx";
-import {useBreakpoints} from "../../../../hooks/useBreakpoints.ts";
-import {cn} from "../../../../utils/styleUtils.ts";
+import { useBreakpoints } from "../../../../hooks/useBreakpoints.ts";
+import { cn } from "../../../../utils/styleUtils.ts";
 import TTCard from "../../../primitives/TTCard.tsx";
 import EmbedPlaceholder from "../../../embeds/EmbedPlaceholder.tsx";
 
@@ -15,7 +18,11 @@ interface Props {
   comment?: string;
   onChangeComment: (comment: string) => void;
 }
-export default function SubmissionVote({ submission, comment, onChangeComment }: Props) {
+export default function SubmissionVote({
+  submission,
+  comment,
+  onChangeComment,
+}: Props) {
   const [score, setScore] = React.useState<number>(0);
 
   const { isMobile } = useBreakpoints();
@@ -27,13 +34,10 @@ export default function SubmissionVote({ submission, comment, onChangeComment }:
   return (
     <TTCard
       direction={isMobile ? "column" : "row"}
-      className={cn(
-        "flex-wrap",
-        {
-          "pr-4": !isMobile,
-          "pr-3": isMobile,
-        }
-      )}
+      className={cn("flex-wrap", {
+        "pr-4": !isMobile,
+        "pr-3": isMobile,
+      })}
     >
       {!!submission?.media_id && platform.key === "youtube" && (
         <EmbedYouTube embedId={submission.media_id ?? ""} />
@@ -43,15 +47,13 @@ export default function SubmissionVote({ submission, comment, onChangeComment }:
         <EmbedSpotify embedId={submission.media_id ?? ""} />
       )}
 
-      {(!submission?.media_id || !platform?.key) && (
-        <EmbedPlaceholder />
-      )}
+      {(!submission?.media_id || !platform?.key) && <EmbedPlaceholder />}
 
       <div className="column w-full min-w-3xs flex-1 gap-4 justify-between pb-1">
         <div className="column w-full flex-1 gap-2">
           {!!submission?.comment && (
             <p>
-              <strong className="text-gray-800 font-medium">Submitter:{" "}</strong>
+              <strong className="text-gray-800 font-medium">Submitter: </strong>
               "{submission.comment}"
             </p>
           )}
@@ -68,5 +70,5 @@ export default function SubmissionVote({ submission, comment, onChangeComment }:
         </div>
       </div>
     </TTCard>
-  )
+  );
 }

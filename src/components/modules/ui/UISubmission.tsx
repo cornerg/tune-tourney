@@ -1,15 +1,20 @@
 import SubmissionEdit from "../rounds/submitting/SubmissionEdit.tsx";
 import React from "react";
 import type { Submission } from "../../../models/types/tables.ts";
-import { allMusicPlatforms, getMusicPlatform } from "../../../models/types/MusicPlatform.ts";
+import {
+  allMusicPlatforms,
+  getMusicPlatform,
+} from "../../../models/types/MusicPlatform.ts";
 import { MOCK_SUBMISSIONS } from "../../../models/mockData/mockSubmissions.ts";
 
 export default function UISubmission() {
-  const [mySubmission, setMySubmission] = React.useState<Partial<Submission>>({});
+  const [mySubmission, setMySubmission] = React.useState<Partial<Submission>>(
+    {},
+  );
   const [url, setUrl] = React.useState<string>("");
 
   const handledSubmission = React.useRef<string>("");
-  
+
   const savedData = React.useMemo(() => MOCK_SUBMISSIONS[0], []);
 
   // When the submission is loaded (or the ID changes), preset the URL so the video displays
@@ -37,10 +42,10 @@ export default function UISubmission() {
   const submissionError = React.useMemo(() => {
     if (!url) return;
     if (!allMusicPlatforms.find((plat) => url.match(plat.pattern)?.[0])) {
-      return "Unrecognized URL format."
+      return "Unrecognized URL format.";
     }
   }, [url]);
-  
+
   return (
     <SubmissionEdit
       data={mySubmission}
@@ -50,5 +55,5 @@ export default function UISubmission() {
       canSave={canSaveSubmission}
       error={submissionError}
     />
-  )
+  );
 }

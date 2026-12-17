@@ -8,16 +8,24 @@ export default function UIResults() {
   const submissions = React.useMemo(() => MOCK_SUBMISSIONS, []);
   const votes = React.useMemo(() => MOCK_VOTES, []);
 
-  const addVotes = React.useCallback((submission: Submission) => {
-    const useVotes = (votes ?? []).filter((vote) => vote.submission_id === submission.id);
-    const score = useVotes?.reduce((total, cur) => total + (cur.score ?? 0), 0) ?? 0;
-    return { ...submission, score, votes: useVotes };
-  }, [votes]);
+  const addVotes = React.useCallback(
+    (submission: Submission) => {
+      const useVotes = (votes ?? []).filter(
+        (vote) => vote.submission_id === submission.id,
+      );
+      const score =
+        useVotes?.reduce((total, cur) => total + (cur.score ?? 0), 0) ?? 0;
+      return { ...submission, score, votes: useVotes };
+    },
+    [votes],
+  );
 
   const sortedSubmissions = React.useMemo(() => {
-    return ([...submissions ?? []]).map((sub) => addVotes(sub)).sort((a, b) => {
-      return b.score - a.score;
-    })
+    return [...(submissions ?? [])]
+      .map((sub) => addVotes(sub))
+      .sort((a, b) => {
+        return b.score - a.score;
+      });
   }, [addVotes, submissions]);
 
   return (
@@ -25,8 +33,8 @@ export default function UIResults() {
       {sortedSubmissions.map((sub, i) => {
         return (
           <SubmissionResult key={sub.id} submission={sub} placement={i + 1} />
-        )
+        );
       })}
     </div>
-  )
+  );
 }

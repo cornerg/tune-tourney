@@ -1,8 +1,11 @@
 import React from "react";
 import type { User } from "../../models/types/tables.ts";
-import {cn} from "../../utils/styleUtils.ts";
+import { cn } from "../../utils/styleUtils.ts";
 
-const initialsRegex = new RegExp(/(?<=^|[ _-])[A-Za-z0-9]|[A-Z](?=[a-z0-9_ -])/, "gm");
+const initialsRegex = new RegExp(
+  /(?<=^|[ _-])[A-Za-z0-9]|[A-Z](?=[a-z0-9_ -])/,
+  "gm",
+);
 
 interface PropsUser extends React.HTMLAttributes<HTMLDivElement> {
   user?: User | null;
@@ -12,7 +15,10 @@ interface PropsManual extends React.HTMLAttributes<HTMLDivElement> {
   imageUrl?: string | null;
 }
 
-export default function TTAvatar({ className, ...props }: PropsUser | PropsManual) {
+export default function TTAvatar({
+  className,
+  ...props
+}: PropsUser | PropsManual) {
   const [imgFailed, setImgFailed] = React.useState<boolean>(false);
 
   const imageUrl = React.useMemo(() => {
@@ -64,7 +70,7 @@ export default function TTAvatar({ className, ...props }: PropsUser | PropsManua
     <div
       className={cn(
         "row w-8 h-8 justify-center items-center shrink-0 grow-0 rounded-full border border-gray-500 bg-white text-base overflow-hidden",
-        className
+        className,
       )}
       {...divProps}
     >
@@ -82,11 +88,14 @@ export default function TTAvatar({ className, ...props }: PropsUser | PropsManua
           className="row grow-0 shrink-0 justify-center items-center bg-primary-600"
           style={{ width: "calc(100% + 4px)", height: "calc(100% + 4px)" }}
         >
-          <p className="w-max text-center font-semibold text-white" style={{ fontSize: "inherit" }}>
+          <p
+            className="w-max text-center font-semibold text-white"
+            style={{ fontSize: "inherit" }}
+          >
             {initials}
           </p>
         </div>
       )}
     </div>
-  )
+  );
 }

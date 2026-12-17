@@ -1,13 +1,13 @@
-import { createRootRoute, HeadContent, Outlet } from '@tanstack/react-router'
+import { createRootRoute, HeadContent, Outlet } from "@tanstack/react-router";
 import Header from "../components/Header.tsx";
 import appCss from "../styles/index.css?url";
 import themeCss from "../styles/theme.css?url";
 import layoutCss from "../styles/layout.css?url";
 import typographyCss from "../styles/typography.css?url";
-import {useBreakpoints} from "../hooks/useBreakpoints.ts";
-import {cn} from "../utils/styleUtils.ts";
+import { useBreakpoints } from "../hooks/useBreakpoints.ts";
+import { cn } from "../utils/styleUtils.ts";
 
-function RootLayout(){
+function RootLayout() {
   const { isMobile } = useBreakpoints();
 
   return (
@@ -15,19 +15,16 @@ function RootLayout(){
       <HeadContent />
       <Header />
       <div
-        className={cn(
-          "w-screen max-w-270 mt-16 mx-auto h-max pt-4 pb-8",
-          {
-            "px-4": !isMobile,
-            "px-2": isMobile,
-          },
-        )}
+        className={cn("w-screen max-w-270 mt-16 mx-auto h-max pt-4 pb-8", {
+          "px-4": !isMobile,
+          "px-2": isMobile,
+        })}
         style={{ minHeight: "calc(100vh - 4rem)" }}
       >
         <Outlet />
       </div>
     </div>
-  )
+  );
 }
 
 export const Route = createRootRoute({
@@ -57,7 +54,7 @@ export const Route = createRootRoute({
       },
       {
         rel: "preconnect",
-        href: "https://fonts.googleapis.com"
+        href: "https://fonts.googleapis.com",
       },
       {
         rel: "preconnect",
@@ -68,6 +65,6 @@ export const Route = createRootRoute({
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap",
       },
-    ]
+    ],
   }),
 });

@@ -10,7 +10,7 @@ export type RoundStatus = {
   number: RoundStatusIndex;
   label: RoundStatusLabel;
   color: string;
-}
+};
 
 export const roundStatusPending: RoundStatus = {
   number: 0,
@@ -48,10 +48,10 @@ export function getRoundStatus(
 ): RoundStatus {
   let result: RoundStatus = roundStatusClosed;
   if (typeof key === "number") {
-    const newResult = allRoundStatuses.find(st => st.number === key);
+    const newResult = allRoundStatuses.find((st) => st.number === key);
     if (newResult) result = newResult;
   } else if (typeof key === "string") {
-    const newResult = allRoundStatuses.find(st => st.label === key);
+    const newResult = allRoundStatuses.find((st) => st.label === key);
     if (newResult) result = newResult;
   }
   return result;

@@ -12,8 +12,9 @@ export default function EmbedPlaceholder({ width = 288, height = 162 }: Props) {
         background: "linear-gradient(45deg, #1C75BC, #33C8B4)",
         width,
         height,
-      }}>
+      }}
+    >
       <IoMusicalNotes size={64} color="white" />
     </div>
-  )
+  );
 }

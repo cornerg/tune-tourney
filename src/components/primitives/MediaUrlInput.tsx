@@ -1,9 +1,9 @@
-import {cn} from "../../utils/styleUtils.ts";
+import { cn } from "../../utils/styleUtils.ts";
 import TTInput from "./TTInput.tsx";
 import React from "react";
-import {MdErrorOutline} from "react-icons/md";
-import {FaSpotify, FaYoutube} from "react-icons/fa";
-import type {MusicPlatformKey} from "../../models/types/MusicPlatform.ts";
+import { MdErrorOutline } from "react-icons/md";
+import { FaSpotify, FaYoutube } from "react-icons/fa";
+import type { MusicPlatformKey } from "../../models/types/MusicPlatform.ts";
 
 const iconClassNames = "absolute right-2 top-1";
 
@@ -13,8 +13,16 @@ type Props = Omit<React.HTMLAttributes<HTMLDivElement>, "value"> & {
   updateId: (url: string) => void;
   platform: MusicPlatformKey | undefined;
   error?: string | undefined;
-}
-export default function MediaUrlInput({ url, setUrl, updateId, platform, error, className, ...props }: Props) {
+};
+export default function MediaUrlInput({
+  url,
+  setUrl,
+  updateId,
+  platform,
+  error,
+  className,
+  ...props
+}: Props) {
   const urlChangeTimeout = React.useRef<number>(-1);
 
   // If the input is deselected, cancel the change confirmation timer and handle it right away
@@ -49,23 +57,35 @@ export default function MediaUrlInput({ url, setUrl, updateId, platform, error, 
 
   const platformIcon = React.useCallback(() => {
     if (error) {
-      return <MdErrorOutline size={22} className={cn(iconClassNames, "w-5.5 h-5.5 mt-1.25 text-red-600")} />;
+      return (
+        <MdErrorOutline
+          size={22}
+          className={cn(iconClassNames, "w-5.5 h-5.5 mt-1.25 text-red-600")}
+        />
+      );
     } else if (platform === "youtube") {
-      return <FaYoutube size={32} className={cn(iconClassNames, "w-8 h-8 text-[#ff0033]")} />;
+      return (
+        <FaYoutube
+          size={32}
+          className={cn(iconClassNames, "w-8 h-8 text-[#ff0033]")}
+        />
+      );
     } else if (platform === "spotify") {
-      return <FaSpotify size={32} className={cn(iconClassNames, "w-8 h-8 text-[#1ed760]")} />;
+      return (
+        <FaSpotify
+          size={32}
+          className={cn(iconClassNames, "w-8 h-8 text-[#1ed760]")}
+        />
+      );
     }
   }, [error, platform]);
 
   return (
     <div className={cn("relative", className)} {...props}>
       <TTInput
-        className={cn(
-          "w-full flex-1 pr-11",
-          {
-            "border-red-600": !!error,
-          },
-        )}
+        className={cn("w-full flex-1 pr-11", {
+          "border-red-600": !!error,
+        })}
         value={url}
         onChange={handleUrlChange}
         onBlur={handleUrlBlur}
@@ -73,5 +93,5 @@ export default function MediaUrlInput({ url, setUrl, updateId, platform, error, 
 
       {platformIcon()}
     </div>
-  )
+  );
 }

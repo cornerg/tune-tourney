@@ -24,7 +24,7 @@ export function useBreakpoints() {
         setWidth(window.outerWidth);
       });
       hasSetListener.current = false;
-    }
+    };
   }, []);
 
   const breakpoints = React.useMemo(() => {

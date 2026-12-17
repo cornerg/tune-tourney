@@ -13,7 +13,8 @@ interface Props {
 }
 export default function SubmissionResultVotes({ votes }: Props) {
   const [showVotes, setShowVotes] = React.useState<boolean>(false);
-  const [isVotesFullyOpen, setIsVotesFullyOpen] = React.useState<boolean>(false);
+  const [isVotesFullyOpen, setIsVotesFullyOpen] =
+    React.useState<boolean>(false);
 
   const tournamentUsers = React.useMemo(() => MOCK_USERS, []);
 
@@ -48,7 +49,10 @@ export default function SubmissionResultVotes({ votes }: Props) {
 
         <div
           className="w-full flex-1 h-px bg-gray-500"
-          style={{ maxWidth: showVotes ? "100%" : "0", transition: `max-width ${EXPAND_DELAY}ms ease` }}
+          style={{
+            maxWidth: showVotes ? "100%" : "0",
+            transition: `max-width ${EXPAND_DELAY}ms ease`,
+          }}
         />
       </div>
 
@@ -57,7 +61,7 @@ export default function SubmissionResultVotes({ votes }: Props) {
         style={{
           maxHeight: showVotes ? "192px" : "0",
           overflowY: isVotesFullyOpen ? "auto" : "hidden",
-          transition: `max-height ${EXPAND_DELAY}ms ease`
+          transition: `max-height ${EXPAND_DELAY}ms ease`,
         }}
       >
         {sortedVotes.map((vote, i) => {
@@ -69,7 +73,9 @@ export default function SubmissionResultVotes({ votes }: Props) {
               <TTAvatar user={user} className="w-6 h-6 text-xs" />
 
               <div className="row items-center gap-px">
-                <p className="min-w-4.75 font-medium text-primary-600 text-center">{vote.score}</p>
+                <p className="min-w-4.75 font-medium text-primary-600 text-center">
+                  {vote.score}
+                </p>
                 {hasComment && (
                   <p className="font-medium text-primary-600 min-w-2">{":"}</p>
                 )}
@@ -79,9 +85,9 @@ export default function SubmissionResultVotes({ votes }: Props) {
                 <p className="leading-tight mt-1 text-sm">{vote.comment}</p>
               )}
             </div>
-          )
+          );
         })}
       </div>
     </div>
-  )
+  );
 }
