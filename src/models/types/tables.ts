@@ -23,9 +23,12 @@ export type Submission = {
 export type Tourney = {
   id: string;
   created_at: string;
-  title: string;
-  description: string;
-  round_count: number;
+  created_by?: string | null;
+  title?: string;
+  description?: string;
+  round_count?: number;
+  invite_member_id?: string;
+  invite_organizer_id?: string;
 };
 
 export type TourneyUser = {
