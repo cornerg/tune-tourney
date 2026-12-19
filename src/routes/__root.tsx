@@ -1,34 +1,29 @@
-import { createRootRoute, HeadContent, Outlet } from "@tanstack/react-router";
-import Header from "../components/Header.tsx";
+import {
+  createRootRouteWithContext,
+  HeadContent, Outlet,
+} from "@tanstack/react-router";
 import appCss from "../styles/index.css?url";
 import themeCss from "../styles/theme.css?url";
 import layoutCss from "../styles/layout.css?url";
 import typographyCss from "../styles/typography.css?url";
-import { useBreakpoints } from "../hooks/useBreakpoints.ts";
-import { cn } from "../utils/styleUtils.ts";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import Start from "../components/Start.tsx";
+import { z } from "zod";
 
-function RootLayout() {
-  const { isMobile } = useBreakpoints();
+export const queryClient = new QueryClient();
 
-  return (
-    <div className="w-screen min-h-screen h-max">
-      <HeadContent />
-      <Header />
-      <div
-        className={cn("w-screen max-w-270 mt-16 mx-auto h-max pt-4 pb-8", {
-          "px-4": !isMobile,
-          "px-2": isMobile,
-        })}
-        style={{ minHeight: "calc(100vh - 4rem)" }}
-      >
-        <Outlet />
-      </div>
-    </div>
-  );
-}
+type MyRouterContext = {
+  queryClient: QueryClient;
+};
 
-export const Route = createRootRoute({
-  component: RootLayout,
+const globalUrlParameters = z.object({
+  join: z.guid().optional(),
+  signin: z.boolean().optional(),
+});
+
+export const Route = createRootRouteWithContext<MyRouterContext>()({
+  shellComponent: RootLayout,
+  validateSearch: globalUrlParameters,
   head: () => ({
     meta: [
       {
@@ -68,3 +63,16 @@ export const Route = createRootRoute({
     ],
   }),
 });
+
+function RootLayout() {
+  return (
+    <div className="w-screen min-h-screen h-max">
+      <HeadContent />
+      <QueryClientProvider client={queryClient}>
+        <Start>
+          <Outlet />
+        </Start>
+      </QueryClientProvider>
+    </div>
+  );
+}

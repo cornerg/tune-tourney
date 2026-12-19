@@ -9,12 +9,14 @@ import UIReview from "../components/modules/ui/UIReview.tsx";
 import UIResults from "../components/modules/ui/UIResults.tsx";
 import { cn } from "../utils/styleUtils.ts";
 import { useBreakpoints } from "../hooks/useBreakpoints.ts";
+import UIToast from "../components/modules/ui/UIToast.tsx";
+import UILoad from "../components/modules/ui/UILoad.tsx";
 
 type RoundTab = "submit" | "vote" | "review" | "results";
 const roundTabs: RoundTab[] = ["submit", "vote", "review", "results"];
 
 function PageUI() {
-  const [roundTab, setRoundTab] = React.useState<RoundTab>("submit");
+  const [roundTab, setRoundTab] = React.useState<RoundTab | null>(null);
 
   const { isMobile } = useBreakpoints();
 
@@ -24,6 +26,8 @@ function PageUI() {
 
       <UIBasic />
       <UITypography />
+      <UIToast />
+      <UILoad />
 
       <hr className="w-full text-gray-600" />
 
