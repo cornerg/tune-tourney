@@ -5,6 +5,8 @@ import { supabase } from "../integrations/supabase/supabase.ts";
 import { useLoadScreen } from "../state/stores/loadScreenStore.ts";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "../state/stores/toastStore.ts";
+import type { AuthUser } from "@supabase/supabase-js";
+import type { DiscordUserData } from "../models/types/auth.ts";
 
 export function useAuth() {
   const { show, hide } = useLoadScreen();
@@ -15,14 +17,37 @@ export function useAuth() {
 
   const isRunning = React.useRef<boolean>(false);
 
+  const handleSignUp = React.useCallback(
+    async (authUser: AuthUser) => {
+      await show("Signing up");
+      const id = authUser.id;
+      let name = "";
+      let avatar = "";
+      if (authUser.app_metadata.provider === "discord") {
+        const userdata = authUser.user_metadata as DiscordUserData;
+        name =
+          userdata?.global_name ??
+          userdata?.custom_claims?.global_name ??
+          userdata?.full_name ??
+          userdata?.name ??
+          "";
+        avatar = userdata.avatar_url ?? userdata.picture ?? "";
+      }
+      return insertUser({ id, name, avatar });
+    },
+    [insertUser, show],
+  );
+
   const handleSignIn = React.useCallback(async () => {
     if (isRunning.current) return;
     isRunning.current = true;
     try {
+      // Process begins after returning from external authorization, the session should already be created
       const { data } = await supabase.auth.getUser();
       if (!data.user) {
         throw new Error("User was not logged in");
       }
+      // Check if a user on the public Users table has been created for this user yet
       const { data: currentUserData, error } = await supabase
         .from("Users")
         .select("*")
@@ -30,25 +55,9 @@ export function useAuth() {
       if (error) {
         throw new Error(error.message);
       }
+      // If the query succeeded but no user was found, create a new public user
       if (!currentUserData?.length) {
-        await show("Signing up");
-        const id = data.user.id;
-        let name = "";
-        let avatar = "";
-        if (data.user.app_metadata.provider === "discord") {
-          const userdata = data.user.user_metadata;
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-          name =
-            userdata?.global_name ??
-            (userdata?.custom_claims as { global_name?: string | undefined })
-              ?.global_name ??
-            userdata?.full_name ??
-            userdata?.name ??
-            "";
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-          avatar = userdata.avatar_url ?? userdata.picture ?? "";
-        }
-        const newUser = await insertUser({ id, name, avatar });
+        const newUser = await handleSignUp(data.user);
         if (!newUser) {
           throw new Error("No user returned from insert");
         }
@@ -62,6 +71,9 @@ export function useAuth() {
     } finally {
       void hide();
       isRunning.current = false;
+      const queryKey = ["currentUser"];
+      await queryClient.invalidateQueries({ queryKey });
+      await queryClient.refetchQueries({ queryKey, exact: true });
       await navigate({
         search: (prev) => {
           // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -70,12 +82,12 @@ export function useAuth() {
         },
       });
     }
-  }, [show, insertUser, showToast, navigate, hide]);
+  }, [handleSignUp, showToast, hide, queryClient, navigate]);
 
   const handleSignout = React.useCallback(async () => {
-    await show("Logging you out");
     let isSuccessful = false;
     try {
+      await show("Logging you out");
       const { data: sessionData } = await supabase.auth.getSession();
       if (!sessionData) return;
       const { error } = await supabase.auth.signOut();
