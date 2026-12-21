@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as authenticatedRouteRouteImport } from './routes/(authenticated)/route'
 import { Route as UiRouteImport } from './routes/ui'
+import { Route as authenticatedRoundRoundIdRouteImport } from './routes/(authenticated)/round.$roundId'
 import { Route as authenticatedTourneyTourneyIdRouteImport } from './routes/(authenticated)/tourney.$tourneyId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -28,6 +29,12 @@ const UiRoute = UiRouteImport.update({
   path: '/ui',
   getParentRoute: () => rootRouteImport,
 } as any)
+const authenticatedRoundRoundIdRoute =
+  authenticatedRoundRoundIdRouteImport.update({
+    id: '/round/$roundId',
+    path: '/round/$roundId',
+    getParentRoute: () => authenticatedRouteRoute,
+  } as any)
 const authenticatedTourneyTourneyIdRoute =
   authenticatedTourneyTourneyIdRouteImport.update({
     id: '/tourney/$tourneyId',
@@ -38,11 +45,13 @@ const authenticatedTourneyTourneyIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ui': typeof UiRoute
+  '/round/$roundId': typeof authenticatedRoundRoundIdRoute
   '/tourney/$tourneyId': typeof authenticatedTourneyTourneyIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ui': typeof UiRoute
+  '/round/$roundId': typeof authenticatedRoundRoundIdRoute
   '/tourney/$tourneyId': typeof authenticatedTourneyTourneyIdRoute
 }
 export interface FileRoutesById {
@@ -50,18 +59,20 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/(authenticated)': typeof authenticatedRouteRouteWithChildren
   '/ui': typeof UiRoute
+  '/(authenticated)/round/$roundId': typeof authenticatedRoundRoundIdRoute
   '/(authenticated)/tourney/$tourneyId': typeof authenticatedTourneyTourneyIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ui' | '/tourney/$tourneyId'
+  fullPaths: '/' | '/ui' | '/round/$roundId' | '/tourney/$tourneyId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ui' | '/tourney/$tourneyId'
+  to: '/' | '/ui' | '/round/$roundId' | '/tourney/$tourneyId'
   id:
     | '__root__'
     | '/'
     | '/(authenticated)'
     | '/ui'
+    | '/(authenticated)/round/$roundId'
     | '/(authenticated)/tourney/$tourneyId'
   fileRoutesById: FileRoutesById
 }
@@ -94,6 +105,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(authenticated)/round/$roundId': {
+      id: '/(authenticated)/round/$roundId'
+      path: '/round/$roundId'
+      fullPath: '/round/$roundId'
+      preLoaderRoute: typeof authenticatedRoundRoundIdRouteImport
+      parentRoute: typeof authenticatedRouteRoute
+    }
     '/(authenticated)/tourney/$tourneyId': {
       id: '/(authenticated)/tourney/$tourneyId'
       path: '/tourney/$tourneyId'
@@ -105,10 +123,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface authenticatedRouteRouteChildren {
+  authenticatedRoundRoundIdRoute: typeof authenticatedRoundRoundIdRoute
   authenticatedTourneyTourneyIdRoute: typeof authenticatedTourneyTourneyIdRoute
 }
 
 const authenticatedRouteRouteChildren: authenticatedRouteRouteChildren = {
+  authenticatedRoundRoundIdRoute: authenticatedRoundRoundIdRoute,
   authenticatedTourneyTourneyIdRoute: authenticatedTourneyTourneyIdRoute,
 }
 

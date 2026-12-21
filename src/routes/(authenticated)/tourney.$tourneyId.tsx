@@ -2,21 +2,20 @@ import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { supabase } from "../../integrations/supabase/supabase.ts";
 import React from "react";
 import TTCard from "../../components/primitives/TTCard.tsx";
-import type { Round, Tourney } from "../../models/types/tables.ts";
+import type { Tourney } from "../../models/types/tables.ts";
 import TourneyEdit from "../../components/modules/tourney/TourneyEdit.tsx";
 import TTButton from "../../components/primitives/TTButton.tsx";
 import { cn } from "../../utils/styleUtils.ts";
 import { useBreakpoints } from "../../hooks/useBreakpoints.ts";
-import { useBlocker } from "@tanstack/react-router";
 import { useCurrentUser } from "../../api/queries/currentUser/currentUser.ts";
 import { useTourneys } from "../../api/queries/tourney/fetchTourneys.ts";
 import TourneyView from "../../components/modules/tourney/TourneyView.tsx";
 import { useSaveTourney } from "../../hooks/useSaveTourney.ts";
 import { useTourneyUsers } from "../../api/queries/tourneyUser/fetchTourneyUsers.ts";
+import { useRounds } from "../../api/queries/round/fetchRounds.ts";
+import TourneyRounds from "../../components/modules/tourney/TourneyRounds.tsx";
 
-const rounds: Round[] | null | undefined = []; // TODO: replace with query
-
-const validIdRegex = new RegExp(
+const uuidRegex = new RegExp(
   /(?<=^)new(?=$)|(?<=^)\w{8}-\w{4}-\w{4}-\w{4}-\w{12}(?=$)/,
   "g",
 );
@@ -38,6 +37,7 @@ function PageTourney() {
   const navigate = useNavigate();
   const { data: currentUser } = useCurrentUser();
   const { data: tourneys, isFetching } = useTourneys();
+  const { data: allRounds } = useRounds();
   const { data: allMembers } = useTourneyUsers(tourneyId);
   const { save } = useSaveTourney();
 
@@ -47,13 +47,6 @@ function PageTourney() {
     }
     return tourneys?.find((t) => t.id === tourneyId) ?? null;
   }, [isFetching, tourneyId, tourneys]);
-
-  const isOrganizer = React.useMemo(() => {
-    return !!allMembers?.find(
-      (user) =>
-        user.user_id?.id === currentUser?.id && user.tourney_id === tourneyId,
-    )?.is_owner;
-  }, [allMembers, currentUser, tourneyId]);
 
   // When the source tourney changes, update the editing tourney
   React.useEffect(() => {
@@ -66,13 +59,27 @@ function PageTourney() {
     }
   }, [editingTourney, tourney]);
 
+  const isOrganizer = React.useMemo(() => {
+    return !!allMembers?.find(
+      (user) =>
+        user.user_id?.id === currentUser?.id && user.tourney_id === tourneyId,
+    )?.is_owner;
+  }, [allMembers, currentUser, tourneyId]);
+
   const isNew = React.useMemo(() => {
     return tourneyId === "new";
   }, [tourneyId]);
 
+  const rounds = React.useMemo(() => {
+    if (!tourney?.id) return [];
+    return [...(allRounds ?? [])].filter(
+      (round) => round.tourney_id === tourneyId,
+    );
+  }, [allRounds, tourney?.id, tourneyId]);
+
   const existingRounds = React.useMemo(() => {
     return rounds?.length ?? 0;
-  }, []);
+  }, [rounds]);
 
   const canSubmit = React.useMemo(() => {
     const hasChanged =
@@ -113,23 +120,6 @@ function PageTourney() {
       }
     }
   }, [canSubmit, currentUser, editingTourney, navigate, save, tourneyId]);
-
-  useBlocker({
-    shouldBlockFn: () => {
-      const isEditing = edit || isNew;
-      const hasData = !!editingTourney?.title || !!editingTourney?.description;
-      const hasChanged =
-        editingTourney?.title !== tourney?.title ||
-        editingTourney.description !== tourney?.description;
-      if (!(isEditing && hasData && hasChanged)) {
-        return false;
-      }
-      const shouldLeave = confirm(
-        "Are you sure you want to cancel?\nUnsaved changes will be lost.",
-      );
-      return !shouldLeave;
-    },
-  });
 
   return (
     <div className="column w-full gap-4">
@@ -196,6 +186,14 @@ function PageTourney() {
           />
         )}
       </TTCard>
+
+      {!!tourneyId && !isNew && (
+        <TourneyRounds
+          allRounds={rounds}
+          remaining={Math.max(0, (tourney?.round_count ?? 0) - existingRounds)}
+          isOrganizer={isOrganizer}
+        />
+      )}
     </div>
   );
 }
@@ -204,7 +202,7 @@ export const Route = createFileRoute("/(authenticated)/tourney/$tourneyId")({
   beforeLoad: async (context) => {
     const { data: session } = await supabase.auth.getUser();
     const tourneyId = context.params?.tourneyId ?? "";
-    if (!session.user?.id || !tourneyId?.match(validIdRegex)?.[0]) {
+    if (!session.user?.id || !tourneyId?.match(uuidRegex)?.[0]) {
       throw redirect({ to: "/" });
     }
   },

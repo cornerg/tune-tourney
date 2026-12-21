@@ -4,6 +4,7 @@ import type { MusicPlatformKey } from "./MusicPlatform.ts";
 export type Round = {
   id: string;
   created_at: string;
+  updated_at: string;
   title: string;
   description: string | null;
   status: RoundStatusIndex;

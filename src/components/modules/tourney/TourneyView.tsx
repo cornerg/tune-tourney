@@ -82,6 +82,7 @@ export default function TourneyView({
           {isOrganizer && (
             <div className="row w-full flex-1 gap-2 items-center my-1">
               <TTButton
+                buttonType="secondary"
                 className="w-24 min-h-6 text-sm leading-none"
                 height={32}
                 onClick={() => void handleCopy(tourney.invite_organizer_id)}
@@ -90,6 +91,7 @@ export default function TourneyView({
               </TTButton>
 
               <TTButton
+                buttonType="secondary"
                 className="w-8 min-h-6 text-sm leading-none"
                 height={32}
                 onClick={() => setGenerateNewLink("organizer")}
@@ -129,6 +131,7 @@ export default function TourneyView({
           {isOrganizer && (
             <div className="row w-full flex-1 gap-2 items-center my-1">
               <TTButton
+                buttonType="secondary"
                 className="w-24 min-h-6 text-sm leading-none"
                 height={32}
                 onClick={() => void handleCopy(tourney.invite_member_id)}
@@ -137,6 +140,7 @@ export default function TourneyView({
               </TTButton>
 
               <TTButton
+                buttonType="secondary"
                 className="w-8 min-h-6 text-sm leading-none"
                 height={32}
                 onClick={() => setGenerateNewLink("member")}

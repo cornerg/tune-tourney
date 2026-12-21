@@ -4,6 +4,7 @@ import TTInput from "../../primitives/TTInput.tsx";
 import TTSelect, { type TTSelectItem } from "../../primitives/TTSelect.tsx";
 import { cn } from "../../../utils/styleUtils.ts";
 import { useBreakpoints } from "../../../hooks/useBreakpoints.ts";
+import { useBlocker } from "@tanstack/react-router";
 
 const roundsOptions: TTSelectItem[] = [
   { value: "1", label: "1" },
@@ -38,6 +39,19 @@ export default function TourneyEdit({
       return !isNaN(count) && count > 0 && count >= existingRounds;
     });
   }, [existingRounds]);
+
+  useBlocker({
+    shouldBlockFn: () => {
+      const hasData = !!tourney?.title || !!tourney?.description;
+      if (!hasData) {
+        return false;
+      }
+      const shouldLeave = confirm(
+        "Are you sure you want to cancel?\nUnsaved changes will be lost.",
+      );
+      return !shouldLeave;
+    },
+  });
 
   return (
     <form
