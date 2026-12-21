@@ -11,7 +11,7 @@ async function fetchCurrentUserFn() {
   }
   const { data, error } = await supabase
     .from("Users")
-    .select("*")
+    .select()
     .eq("id", userId);
   if (error) {
     console.error("Error fetching current user: ", error);

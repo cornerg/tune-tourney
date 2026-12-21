@@ -15,6 +15,7 @@ interface Props {
   placeholder?: string;
   className?: string;
   style?: React.CSSProperties;
+  id?: string;
 }
 export default function TTSelect({
   items,
@@ -23,9 +24,11 @@ export default function TTSelect({
   placeholder,
   className,
   style,
+  id,
 }: Props) {
   const [isHovered, setIsHovered] = React.useState<boolean>(false);
   const [isFocused, setIsFocused] = React.useState<boolean>(false);
+  const [lastMousedOver, setLastMousedOver] = React.useState<string>("");
 
   const selectRef = React.useRef<HTMLButtonElement>(null);
   const areListenersSet = React.useRef<boolean>(false);
@@ -48,9 +51,21 @@ export default function TTSelect({
     return "#0000004D";
   }, [isFocused, isHovered]);
 
+  const handleChange = React.useCallback(
+    (value: string) => {
+      // This select has a known bug where onValueChange fires twice, and the onChange event is not provided.
+      // If the value provided doesn't match, ignore the function call
+      if (value === lastMousedOver) {
+        onChange(value);
+      }
+    },
+    [onChange, lastMousedOver],
+  );
+
   return (
-    <Select.Root value={value} onValueChange={onChange}>
+    <Select.Root value={value} onValueChange={(value) => handleChange(value)}>
       <Select.Trigger
+        id={id}
         ref={selectRef}
         className={cn(
           "group row min-h-10 justify-between items-center px-2 py-1 text-gray-600 rounded-md border-2 border-b-3 border-primary-800 hover:border-primary-600 outline-none bg-background transition-colors",
@@ -109,7 +124,8 @@ export default function TTSelect({
                 <Select.Item
                   className="row px-2 py-1 text-gray-600 bg-transparent hover:text-black hover:bg-primary-200/50 outline-none cursor-pointer"
                   key={key}
-                  value={item.value ?? key}
+                  value={item.value ?? ""}
+                  onMouseEnter={() => setLastMousedOver(item.value ?? "")}
                 >
                   {item.label ?? key ?? ""}
                 </Select.Item>

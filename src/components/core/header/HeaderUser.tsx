@@ -13,11 +13,11 @@ export default function HeaderUser({ currentUser }: Props) {
   const { signOut } = useAuth();
 
   return (
-    <div className="group row w-max justify-end gap-2 items-center cursor-pointer">
+    <div className="row w-max justify-end gap-2 items-center">
       {!isMobile && (
         <p className="font-medium select-none">{currentUser.name}</p>
       )}
-      <div className="relative row w-8 h-8 shrink-0 grow-0 justify-center items-center">
+      <div className="group relative row w-8 h-8 shrink-0 grow-0 justify-center items-center cursor-pointer">
         <div
           className="w-7 h-7 shrink-0 grow-0 rounded-full border-2 border-secondary group-hover:w-10 group-hover:h-10"
           style={{ transition: "width 150ms ease, height 150ms ease" }}
