@@ -67,7 +67,8 @@ export default function SubmissionResult({ submission, placement }: Props) {
 
   return (
     <TTCard
-      direction={isMobile ? "column" : "row"}
+      column={isMobile}
+      row={!isMobile}
       className={cn("w-full min-h-32", {
         "pr-4": !isMobile,
         "pr-3": isMobile,

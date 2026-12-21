@@ -33,7 +33,8 @@ export default function SubmissionVote({
 
   return (
     <TTCard
-      direction={isMobile ? "column" : "row"}
+      column={isMobile}
+      row={!isMobile}
       className={cn("flex-wrap", {
         "pr-4": !isMobile,
         "pr-3": isMobile,

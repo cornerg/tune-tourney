@@ -4,6 +4,7 @@ import { useBreakpoints } from "../../../hooks/useBreakpoints.ts";
 import logo from "../../../assets/logo1.png";
 import { cn } from "../../../utils/styleUtils.ts";
 import HeaderUser from "./HeaderUser.tsx";
+import { Link } from "@tanstack/react-router";
 
 export default function Header() {
   const { isMobile } = useBreakpoints();
@@ -20,16 +21,19 @@ export default function Header() {
       )}
       style={{ boxShadow: "0 4px rgba(0, 0, 0, 0.3)" }}
     >
-      <div className="row w-max items-center gap-2">
+      <Link
+        to="/"
+        className="group row w-max items-center gap-2 cursor-pointer"
+      >
         <img src={logo} alt="Tune Tourney logo" className="w-10 h-10" />
         {!isMobile && (
-          <h2 className="text-primary-800 text-[20px] leading-none">
+          <h2 className="text-primary-600 text-[20px] leading-none select-none group-hover:text-secondary transition-colors">
             Tune
             <br />
             Tourney
           </h2>
         )}
-      </div>
+      </Link>
 
       <div className="row w-full flex-1 justify-end items-center gap-2">
         {!currentUser && !isFetchingUser && <ButtonLoginDiscord />}

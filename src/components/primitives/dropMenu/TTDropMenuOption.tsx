@@ -9,7 +9,7 @@ export function TTDropMenuButton({ option }: { option: TTDropMenuOption }) {
       disabled={option.disabled ?? false}
       aria-disabled={option.disabled ?? false}
       className={cn(
-        "relative row w-full h-6 shrink-0 justify-between items-center py-0 px-1 gap-2 text-base text-gray-800 select-none outline-none transition-colors",
+        "relative row w-full h-6 shrink-0 justify-between items-center flex-nowrap py-0 px-1 gap-2 text-base text-gray-800 select-none outline-none transition-colors",
         {
           "hover:text-primary-600 cursor-pointer": !option.disabled,
           "opacity-50 cursor-not-allowed pointer-events-none":
@@ -36,7 +36,7 @@ export function TTDropMenuLabel({ option }: { option: TTDropMenuOption }) {
       disabled={option.disabled ?? false}
       aria-disabled={option.disabled ?? false}
       className={cn(
-        "relative row w-full h-6 shrink-0 justify-center items-center py-0 px-1 gap-2 text-sm font-bold text-gray-900 select-none outline-none transition-colors",
+        "relative row w-full h-6 shrink-0 justify-center items-center flex-nowrap py-0 px-1 gap-2 text-sm font-bold text-gray-900 select-none outline-none transition-colors",
         {
           "hover:text-primary-600 cursor-pointer":
             !option.disabled && !!option.onClick,

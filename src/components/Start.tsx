@@ -6,22 +6,42 @@ import TTToaster from "./primitives/toast/TTToaster.tsx";
 import React from "react";
 import { useAuth } from "../hooks/useAuth.ts";
 import { useCurrentUser } from "../api/queries/currentUser/currentUser.ts";
+import { useLocation } from "@tanstack/react-router";
+import { useJoinTourney } from "../hooks/useJoinTourney.ts";
 
 export default function Start({ children }: { children?: React.ReactNode }) {
   const { isMobile } = useBreakpoints();
   const { signIn } = useAuth();
-  const { data: currentUser } = useCurrentUser();
-  const handledUrl = React.useRef<string>("");
+  const { joinTourney } = useJoinTourney();
+  const { data: currentUser, isFetching: isUserLoading } = useCurrentUser();
+
+  const location = useLocation();
+  const handledUrlSignIn = React.useRef<string>("");
+  const handledUrlJoin = React.useRef<string>("");
 
   // Watch for and handle returning from Discord sign-in
   React.useEffect(() => {
-    if (location.href !== handledUrl.current) {
-      handledUrl.current = location.href;
-      if (location.search.includes("signin=true")) {
+    if (location.href !== handledUrlSignIn.current) {
+      handledUrlSignIn.current = location.href;
+      if (location.search.signin === true) {
         void signIn();
       }
     }
-  }, [signIn]);
+  }, [location, signIn]);
+
+  // When sign-in has been dealt with and "join" exists, handle joining the tourney
+  React.useEffect(() => {
+    if (location.href !== handledUrlJoin.current && !isUserLoading) {
+      handledUrlSignIn.current = location.href;
+      if (
+        location.search?.signin !== true &&
+        location.search.join?.length &&
+        currentUser?.id
+      ) {
+        void joinTourney(location.search.join, currentUser.id);
+      }
+    }
+  }, [currentUser, joinTourney, isUserLoading, location]);
 
   return (
     <>
