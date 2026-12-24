@@ -20,10 +20,11 @@ export default function IndexLoggedOut() {
 
   return (
     <div
-      className={cn("column w-full gap-8", {
+      className={cn("column w-full justify-center gap-8", {
         "gap-16": isDesktop,
         "gap-12": isTablet,
       })}
+      style={{ minHeight: "calc(100vh - 10.25rem)" }}
     >
       <h1
         className={cn("text-center", {
