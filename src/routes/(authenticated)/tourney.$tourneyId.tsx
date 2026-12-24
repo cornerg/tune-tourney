@@ -111,12 +111,14 @@ function PageTourney() {
       const savedTourney = await save(currentUser.id, editingTourney);
       setIsSubmitting(false);
       setEdit(false);
-      setEditingTourney({ ...(savedTourney ?? DEFAULT_DATA) });
-      if (savedTourney?.id && tourneyId !== savedTourney.id) {
-        await navigate({
-          to: "/tourney/$tourneyId",
-          params: { tourneyId: savedTourney.id },
-        });
+      if (savedTourney?.id) {
+        setEditingTourney({ ...(savedTourney ?? DEFAULT_DATA) });
+        if (tourneyId !== savedTourney.id) {
+          await navigate({
+            to: "/tourney/$tourneyId",
+            params: { tourneyId: savedTourney.id },
+          });
+        }
       }
     }
   }, [canSubmit, currentUser, editingTourney, navigate, save, tourneyId]);

@@ -1,4 +1,4 @@
-import type { Submission } from "../../../../models/types/tables.ts";
+import type { Submission, Vote } from "../../../../models/types/tables.ts";
 import EmbedYouTube from "../../../embeds/EmbedYouTube.tsx";
 import React from "react";
 import {
@@ -13,23 +13,35 @@ import { cn } from "../../../../utils/styleUtils.ts";
 import TTCard from "../../../primitives/TTCard.tsx";
 import EmbedPlaceholder from "../../../embeds/EmbedPlaceholder.tsx";
 
+const BASE_VOTE: Partial<Vote> = {
+  score: 0,
+  comment: "",
+};
+
 interface Props {
   submission: Submission;
-  comment?: string;
-  onChangeComment: (comment: string) => void;
+  vote?: Partial<Vote>;
+  onChange: (vote: Partial<Vote>) => void;
 }
-export default function SubmissionVote({
-  submission,
-  comment,
-  onChangeComment,
-}: Props) {
-  const [score, setScore] = React.useState<number>(0);
-
+export default function SubmissionVote({ submission, vote, onChange }: Props) {
   const { isMobile } = useBreakpoints();
 
   const platform = React.useMemo(() => {
     return getMusicPlatform(submission.platform) ?? platformYouTube;
   }, [submission.platform]);
+
+  const handleChange = React.useCallback(
+    (newData: Partial<Vote>) => {
+      onChange({
+        ...BASE_VOTE,
+        ...vote,
+        submission_id: submission.id,
+        round_id: submission.round_id,
+        ...newData,
+      });
+    },
+    [onChange, submission, vote],
+  );
 
   return (
     <TTCard
@@ -60,14 +72,18 @@ export default function SubmissionVote({
           )}
 
           <TTInput
-            value={comment}
-            onChange={(e) => onChangeComment(e.target.value)}
+            value={vote?.comment ?? ""}
+            onChange={(e) => handleChange({ comment: e.target.value })}
             placeholder="Comment on this music..."
           />
         </div>
 
         <div className="row w-full h-max justify-end">
-          <ScoreSelector score={score} maxScore={10} setScore={setScore} />
+          <ScoreSelector
+            score={vote?.score ?? 0}
+            maxScore={10}
+            setScore={(value) => handleChange({ score: value })}
+          />
         </div>
       </div>
     </TTCard>

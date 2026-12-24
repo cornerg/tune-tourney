@@ -6,7 +6,7 @@ import { cn } from "../../utils/styleUtils.ts";
 interface Props {
   score: number;
   maxScore: number;
-  setScore: React.Dispatch<React.SetStateAction<number>>;
+  setScore: (value: number) => void;
 }
 
 export default function ScoreSelector({ score, maxScore, setScore }: Props) {
@@ -39,10 +39,9 @@ export default function ScoreSelector({ score, maxScore, setScore }: Props) {
         if (target?.tagName?.toLowerCase() === "body" && isHovering.current) {
           if (event.key === "ArrowUp" || event.key === "ArrowDown") {
             const up = event.key === "ArrowUp";
-            setScore((current) => {
-              const newScore = up ? current + 1 : current - 1;
-              return Math.min(Math.max(newScore, 0), maxScore);
-            });
+            const change = up ? 1 : -1;
+            const newScore = Math.min(Math.max(score + change, 0), maxScore);
+            setScore(newScore);
           } else {
             const number = Number(event.key);
             if (!isNaN(number)) {
@@ -61,7 +60,7 @@ export default function ScoreSelector({ score, maxScore, setScore }: Props) {
     return () => {
       document.removeEventListener("keyup", handleKeyUp);
     };
-  }, [maxScore, setScore]);
+  }, [maxScore, score, setScore]);
 
   const onButtonPress = React.useCallback(
     (up: boolean) => {

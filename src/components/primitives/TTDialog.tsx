@@ -4,8 +4,6 @@ import { MdClose } from "react-icons/md";
 import { useBreakpoints } from "../../hooks/useBreakpoints.ts";
 import { cn } from "../../utils/styleUtils.ts";
 
-export type DialogSubtitleColor = "primary" | "attention" | "body";
-
 type Props = {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;

@@ -86,9 +86,10 @@ export default function MediaUrlInput({
         className={cn("w-full flex-1 pr-11", {
           "border-red-600": !!error,
         })}
-        value={url}
+        value={url ?? ""}
         onChange={handleUrlChange}
         onBlur={handleUrlBlur}
+        placeholder="https://..."
       />
 
       {platformIcon()}

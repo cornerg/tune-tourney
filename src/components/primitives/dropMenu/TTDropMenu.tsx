@@ -39,14 +39,11 @@ export default function TTDropMenu({
           side={side ?? "bottom"}
           sideOffset={offset ?? 4}
           className={cn(
-            "column min-w-55 bg-white rounded-sm p-1 border-2 border-gray-500 z-30",
+            "dropMenuContent column min-w-55 bg-white rounded-sm p-1 border-2 border-gray-500 z-30",
             className,
           )}
           style={{
             boxShadow: "3px 5px rgba(0, 0, 0, 0.3)",
-            animationDuration: "400ms",
-            animationTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
-            willChange: "transform, opacity",
             ...style,
           }}
         >

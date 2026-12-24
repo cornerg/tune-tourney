@@ -23,6 +23,7 @@ export default function HeaderUser({ currentUser }: Props) {
           style={{ transition: "width 150ms ease, height 150ms ease" }}
         />
         <TTDropMenu
+          className="w-max min-w-42"
           offset={0}
           options={[
             { type: "label", label: currentUser.name ?? "User" },

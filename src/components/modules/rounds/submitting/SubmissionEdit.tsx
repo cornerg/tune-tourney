@@ -12,7 +12,6 @@ import {
 } from "../../../../models/types/MusicPlatform.ts";
 import TTInput from "../../../primitives/TTInput.tsx";
 import MediaUrlInput from "../../../primitives/MediaUrlInput.tsx";
-import TTButton from "../../../primitives/TTButton.tsx";
 import EmbedPlaceholder from "../../../embeds/EmbedPlaceholder.tsx";
 import TTCard from "../../../primitives/TTCard.tsx";
 
@@ -21,7 +20,6 @@ interface Props {
   setData: (newData: Partial<Submission>) => void;
   url?: string;
   setUrl: (newUrl: string) => void;
-  canSave?: boolean;
   error?: string;
 }
 export default function SubmissionEdit({
@@ -29,7 +27,6 @@ export default function SubmissionEdit({
   setData,
   url,
   setUrl,
-  canSave,
   error,
 }: Props) {
   const { isMobile } = useBreakpoints();
@@ -74,35 +71,42 @@ export default function SubmissionEdit({
 
       {(!data?.media_id || !platform?.key) && <EmbedPlaceholder />}
 
-      <div className="column w-full min-w-3xs flex-1 gap-4 justify-between pb-1">
+      <div className="column w-full min-w-3xs flex-1 gap-2 justify-between pb-1">
         <div className="column w-full flex-1 gap-2">
-          <MediaUrlInput
-            url={url ?? ""}
-            setUrl={setUrl}
-            updateId={handleUrl}
-            platform={platform.key}
-            error={error}
-          />
+          <div className="column w-full flex-1 min-w-32 gap-0">
+            <label htmlFor="submit-url">Music URL</label>
+            <MediaUrlInput
+              id="submit-url"
+              url={url ?? ""}
+              setUrl={setUrl}
+              updateId={handleUrl}
+              platform={platform.key}
+              error={error}
+            />
+          </div>
 
-          <TTInput
-            value={data?.comment}
-            onChange={(e) => setData({ ...data, comment: e.target.value })}
-            placeholder={
-              isMobile
-                ? "Include a message..."
-                : "Include a message with your submission..."
-            }
-          />
+          <div className="column w-full flex-1 min-w-56 gap-0">
+            <label htmlFor="submit-comment">Comment</label>
+            <TTInput
+              id="submit-comment"
+              className="w-full min-w-32"
+              value={data?.comment}
+              onChange={(e) => setData({ ...data, comment: e.target.value })}
+              placeholder={
+                isMobile
+                  ? "Include a message..."
+                  : "Include a message with your submission..."
+              }
+            />
+          </div>
         </div>
 
         <div className="row w-full flex-1 justify-end items-end gap-4">
           {!!error && (
-            <p className="w-full flex-1 text-red-600 font-medium">{error}</p>
+            <p className="w-full flex-1 text-red-600 font-medium leading-tight">
+              {error}
+            </p>
           )}
-
-          <TTButton className="w-28" disabled={!canSave}>
-            SAVE
-          </TTButton>
         </div>
       </div>
     </TTCard>
