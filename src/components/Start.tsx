@@ -8,6 +8,7 @@ import { useAuth } from "../hooks/useAuth.ts";
 import { useCurrentUser } from "../api/queries/currentUser/currentUser.ts";
 import { useLocation } from "@tanstack/react-router";
 import { useJoinTourney } from "../hooks/useJoinTourney.ts";
+import Footer from "./core/Footer.tsx";
 
 export default function Start({ children }: { children?: React.ReactNode }) {
   const { isMobile } = useBreakpoints();
@@ -55,10 +56,12 @@ export default function Start({ children }: { children?: React.ReactNode }) {
           "px-4": !isMobile,
           "px-2": isMobile,
         })}
-        style={{ minHeight: "calc(100vh - 4rem)" }}
+        style={{ minHeight: "calc(100vh - 6.25rem)" }}
       >
         {children}
       </div>
+
+      <Footer />
     </>
   );
 }
