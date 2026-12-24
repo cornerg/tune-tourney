@@ -16,6 +16,6 @@ However, global stacking refers to elements that greatly influence others, such 
 --
 30: dropmenu
 --
-20: header
+20: header / footer
 --
 ```

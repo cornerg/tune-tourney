@@ -14,6 +14,8 @@ import { useSaveTourney } from "../../hooks/useSaveTourney.ts";
 import { useTourneyUsers } from "../../api/queries/tourneyUser/fetchTourneyUsers.ts";
 import { useRounds } from "../../api/queries/round/fetchRounds.ts";
 import TourneyRounds from "../../components/modules/tourney/TourneyRounds.tsx";
+import { roundStatusClosed } from "../../models/types/RoundStatus.ts";
+import TourneyStandings from "../../components/modules/tourney/TourneyStandings.tsx";
 
 const uuidRegex = new RegExp(
   /(?<=^)new(?=$)|(?<=^)\w{8}-\w{4}-\w{4}-\w{4}-\w{12}(?=$)/,
@@ -188,6 +190,10 @@ function PageTourney() {
           />
         )}
       </TTCard>
+
+      {!!tourneyId &&
+        !!rounds?.find((r) => (r.status ?? 0) >= roundStatusClosed.number)
+          ?.id && <TourneyStandings tourneyId={tourneyId} />}
 
       {!!tourneyId && !isNew && (
         <TourneyRounds
