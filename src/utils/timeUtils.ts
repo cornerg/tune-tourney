@@ -12,7 +12,6 @@ export function formatDate(
   let date: Date = new Date();
   try {
     if (
-      typeof (sourceDate as Date | null)?.getTime() === "function" &&
       sourceDate instanceof Date &&
       Object.prototype.toString.call(date) === "[object Date]"
     ) {

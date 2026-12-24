@@ -4,6 +4,8 @@ import TTAvatar from "../../primitives/TTAvatar.tsx";
 import { useBreakpoints } from "../../../hooks/useBreakpoints.ts";
 import { MdLogout } from "react-icons/md";
 import { useAuth } from "../../../hooks/useAuth.ts";
+import { useNavigate } from "@tanstack/react-router";
+import React from "react";
 
 interface Props {
   currentUser: User;
@@ -11,6 +13,11 @@ interface Props {
 export default function HeaderUser({ currentUser }: Props) {
   const { isMobile } = useBreakpoints();
   const { signOut } = useAuth();
+  const navigate = useNavigate();
+
+  const goToProfile = React.useCallback(async () => {
+    await navigate({ to: "/profile" });
+  }, [navigate]);
 
   return (
     <div className="row w-max justify-end gap-2 items-center">
@@ -31,8 +38,7 @@ export default function HeaderUser({ currentUser }: Props) {
             {
               type: "button",
               label: "Profile",
-              onClick: () => console.log("Profile coming soon"),
-              disabled: true,
+              onClick: () => void goToProfile(),
             },
             {
               label: "Log Out",
