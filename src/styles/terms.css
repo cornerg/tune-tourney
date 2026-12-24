@@ -1,0 +1,29 @@
+.terms ul li, .terms ol li {
+    padding-left: 0.5rem;
+    margin-left: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.terms ol li {
+    list-style: decimal;
+}
+
+.terms ul li {
+    list-style: disc;
+}
+
+.terms h2 {
+    line-height: 1;
+    margin-top: 24px;
+}
+
+.terms h3 {
+    line-height: 1;
+    margin-top: 12px;
+}
+
+.terms hr {
+    min-height: 1px;
+    width: 100%;
+    margin: 2rem auto;
+}

@@ -1,5 +1,6 @@
 import { useBreakpoints } from "../../hooks/useBreakpoints.ts";
 import { cn } from "../../utils/styleUtils.ts";
+import { Link } from "@tanstack/react-router";
 
 const year = new Date().getFullYear();
 
@@ -23,9 +24,19 @@ export default function Footer() {
       </div>
 
       <div className="row w-max items-center gap-2">
-        <p className="text-sm text-gray-400">Terms</p>
+        <Link
+          to="/terms"
+          className="text-sm text-gray-400 hover:text-secondary hover:underline"
+        >
+          Terms
+        </Link>
         <div className="w-px h-4 bg-gray-400" />
-        <p className="text-sm text-gray-400">Privacy</p>
+        <Link
+          to="/privacy"
+          className="text-sm text-gray-400 hover:text-secondary hover:underline"
+        >
+          Privacy
+        </Link>
       </div>
     </div>
   );

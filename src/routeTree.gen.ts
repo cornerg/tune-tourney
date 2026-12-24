@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as authenticatedRouteRouteImport } from './routes/(authenticated)/route'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as UiRouteImport } from './routes/ui'
 import { Route as authenticatedProfileRouteImport } from './routes/(authenticated)/profile'
 import { Route as authenticatedRoundRoundIdRouteImport } from './routes/(authenticated)/round.$roundId'
@@ -23,6 +25,16 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const authenticatedRouteRoute = authenticatedRouteRouteImport.update({
   id: '/(authenticated)',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const UiRoute = UiRouteImport.update({
@@ -50,6 +62,8 @@ const authenticatedTourneyTourneyIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/ui': typeof UiRoute
   '/profile': typeof authenticatedProfileRoute
   '/round/$roundId': typeof authenticatedRoundRoundIdRoute
@@ -57,6 +71,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/ui': typeof UiRoute
   '/profile': typeof authenticatedProfileRoute
   '/round/$roundId': typeof authenticatedRoundRoundIdRoute
@@ -66,6 +82,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/(authenticated)': typeof authenticatedRouteRouteWithChildren
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/ui': typeof UiRoute
   '/(authenticated)/profile': typeof authenticatedProfileRoute
   '/(authenticated)/round/$roundId': typeof authenticatedRoundRoundIdRoute
@@ -74,13 +92,28 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/ui' | '/profile' | '/round/$roundId' | '/tourney/$tourneyId'
+    | '/'
+    | '/privacy'
+    | '/terms'
+    | '/ui'
+    | '/profile'
+    | '/round/$roundId'
+    | '/tourney/$tourneyId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ui' | '/profile' | '/round/$roundId' | '/tourney/$tourneyId'
+  to:
+    | '/'
+    | '/privacy'
+    | '/terms'
+    | '/ui'
+    | '/profile'
+    | '/round/$roundId'
+    | '/tourney/$tourneyId'
   id:
     | '__root__'
     | '/'
     | '/(authenticated)'
+    | '/privacy'
+    | '/terms'
     | '/ui'
     | '/(authenticated)/profile'
     | '/(authenticated)/round/$roundId'
@@ -90,6 +123,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   authenticatedRouteRoute: typeof authenticatedRouteRouteWithChildren
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   UiRoute: typeof UiRoute
 }
 
@@ -107,6 +142,20 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: ''
       preLoaderRoute: typeof authenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ui': {
@@ -158,6 +207,8 @@ const authenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   authenticatedRouteRoute: authenticatedRouteRouteWithChildren,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   UiRoute: UiRoute,
 }
 export const routeTree = rootRouteImport
