@@ -44,9 +44,9 @@ export default function TourneyRounds({
             to="/round/$roundId"
             params={{ roundId: "new" }}
             from="/tourney/$tourneyId"
-            disabled={!!rounds.active}
+            disabled={!!rounds.active?.length}
           >
-            <TTButton className="w-30" disabled={!!rounds.active}>
+            <TTButton className="w-30" disabled={!!rounds.active?.length}>
               NEW ROUND
             </TTButton>
           </Link>
@@ -59,6 +59,7 @@ export default function TourneyRounds({
             type="active"
             rounds={rounds.active}
             isOrganizer={isOrganizer}
+            openOnLoad
           />
         )}
 
@@ -67,6 +68,7 @@ export default function TourneyRounds({
             type="pending"
             rounds={rounds.pending}
             isOrganizer={isOrganizer}
+            openOnLoad={rounds.active.length <= 0}
           />
         )}
 
@@ -75,6 +77,7 @@ export default function TourneyRounds({
             type="completed"
             rounds={rounds.completed}
             isOrganizer={isOrganizer}
+            openOnLoad={rounds.active.length <= 0 && rounds.pending.length <= 0}
           />
         )}
 
@@ -83,6 +86,11 @@ export default function TourneyRounds({
             type="blank"
             rounds={remaining}
             isOrganizer={isOrganizer}
+            openOnLoad={
+              rounds.active.length <= 0 &&
+              rounds.pending.length <= 0 &&
+              rounds.completed.length <= 0
+            }
           />
         )}
       </div>

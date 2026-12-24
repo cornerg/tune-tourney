@@ -10,6 +10,7 @@ const ESTIMATED_CARD_HEIGHT = 80;
 
 interface BaseProps {
   isOrganizer?: boolean;
+  openOnLoad?: boolean;
 }
 interface RealRoundProps extends BaseProps {
   type: "active" | "pending" | "completed";
@@ -24,9 +25,20 @@ export default function TourneyRoundSection({
   type,
   rounds,
   isOrganizer,
+  openOnLoad,
 }: RealRoundProps | RemainingRoundProps) {
-  const [expanded, setExpanded] = React.useState<boolean>(type === "active");
+  const [expanded, setExpanded] = React.useState<boolean>(openOnLoad ?? false);
   const [isFullyOpen, setIsFullyOpen] = React.useState<boolean>(false);
+
+  const setDefaultExpanded = React.useRef<boolean>(openOnLoad ?? false);
+
+  // When the default expanded value changes, update the state
+  React.useEffect(() => {
+    if (setDefaultExpanded.current !== (openOnLoad ?? false)) {
+      setDefaultExpanded.current = openOnLoad ?? false;
+      setExpanded(openOnLoad ?? false);
+    }
+  }, [openOnLoad]);
 
   const sortedRounds = React.useMemo(() => {
     if (type === "blank") {
@@ -39,7 +51,7 @@ export default function TourneyRoundSection({
     return [...(rounds ?? [])].sort((a, b) => {
       const valA = new Date(a.updated_at).getTime();
       const valB = new Date(b.updated_at).getTime();
-      return valA - valB;
+      return valB - valA;
     });
   }, [rounds, type]);
 

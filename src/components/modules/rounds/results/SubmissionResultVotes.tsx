@@ -1,22 +1,20 @@
-import type { Vote } from "../../../../models/types/tables.ts";
+import type { User, Vote } from "../../../../models/types/tables.ts";
 import React from "react";
 import { FaChevronRight } from "react-icons/fa6";
-import { MOCK_USERS } from "../../../../models/mockData/mockUsers.ts";
 import { findUser } from "../../../../utils/dataUtils.ts";
 import TTAvatar from "../../../primitives/TTAvatar.tsx";
+import type { TourneyUserWithUser } from "../../../../models/types/tableJoins.ts";
 
 const EXPAND_DELAY = 500;
 
 interface Props {
-  isOpen?: boolean;
+  members: TourneyUserWithUser[];
   votes: Vote[] | null | undefined;
 }
-export default function SubmissionResultVotes({ votes }: Props) {
+export default function SubmissionResultVotes({ members, votes }: Props) {
   const [showVotes, setShowVotes] = React.useState<boolean>(false);
   const [isVotesFullyOpen, setIsVotesFullyOpen] =
     React.useState<boolean>(false);
-
-  const tournamentUsers = React.useMemo(() => MOCK_USERS, []);
 
   const sortedVotes = React.useMemo(() => {
     return (votes ?? []).sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
@@ -66,7 +64,12 @@ export default function SubmissionResultVotes({ votes }: Props) {
       >
         {sortedVotes.map((vote, i) => {
           const hasComment = (vote?.comment?.trim()?.length ?? 0) > 0;
-          const user = findUser(vote.user_id, tournamentUsers);
+          const user = findUser(
+            vote.user_id,
+            members
+              .map((u) => u.user_id)
+              .filter((u) => !!u && !!u?.id) as User[],
+          );
 
           return (
             <div key={`vote-${i}`} className="row w-full items-start gap-1">

@@ -1,6 +1,7 @@
 import {
   createRootRouteWithContext,
-  HeadContent, Outlet,
+  HeadContent,
+  Outlet,
 } from "@tanstack/react-router";
 import appCss from "../styles/index.css?url";
 import themeCss from "../styles/theme.css?url";

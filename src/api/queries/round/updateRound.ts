@@ -12,7 +12,6 @@ async function updateRoundFn({ newData, id }: Input) {
   try {
     const saveData = { ...newData };
     saveData.updated_at ??= new Date().toISOString();
-    console.log("Save data: ", saveData);
     const { data, success, error } = await supabase
       .from("Rounds")
       .update({ ...saveData })

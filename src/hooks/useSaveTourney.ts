@@ -4,9 +4,11 @@ import { useToast } from "../state/stores/toastStore.ts";
 import { useInsertTourney } from "../api/queries/tourney/insertTourney.ts";
 import { useInsertTourneyUser } from "../api/queries/tourneyUser/insertTourneyUser.ts";
 import { useLoadScreen } from "../state/stores/loadScreenStore.ts";
+import { useUpdateTourney } from "../api/queries/tourney/updateTourney.ts";
 
 export function useSaveTourney() {
   const { mutateAsync: createTourney } = useInsertTourney();
+  const { mutateAsync: updateTourney } = useUpdateTourney();
   const { mutateAsync: createTourneyUser } = useInsertTourneyUser();
   const { show: showLoad, changeText, hide: hideLoad } = useLoadScreen();
   const { showToast } = useToast();
@@ -16,21 +18,23 @@ export function useSaveTourney() {
       if (!userId) {
         return null;
       }
-      let savedTourney: Partial<Tourney> | null = { ...saveData };
-      const isNew = !savedTourney?.id;
+      let savedTourney: Tourney | null;
       try {
-        await showLoad(`${isNew ? "Creating" : "Updating"} tourney`);
-        const saveData = {
+        await showLoad(`${!saveData?.id ? "Creating" : "Updating"} tourney`);
+        const body = {
           created_by: userId,
-          title: savedTourney.title ?? "Unnamed Tourney",
-          round_count: savedTourney.round_count ?? 3,
-          description: savedTourney.description ?? "",
+          title: saveData.title ?? "Unnamed Tourney",
+          round_count: saveData.round_count ?? 3,
+          description: saveData.description ?? "",
         };
-        if (!isNew) {
-          (saveData as Partial<Tourney>).id = savedTourney.id;
-          // await update
+        if (saveData?.id) {
+          (body as Partial<Tourney>).id = saveData.id;
+          savedTourney = await updateTourney({
+            id: saveData.id,
+            newData: body,
+          });
         } else {
-          savedTourney = await createTourney(saveData);
+          savedTourney = await createTourney(body);
           if (!savedTourney?.id) {
             throw new Error("Tourney not returned");
           }
@@ -45,10 +49,12 @@ export function useSaveTourney() {
             throw new Error("Tourney User not returned");
           }
         }
-        await hideLoad();
+        if (!savedTourney?.id) {
+          throw new Error("Tourney not returned");
+        }
         showToast({
           type: "success",
-          title: `Tourney ${savedTourney.id ? "saved" : "created"}`,
+          title: `Tourney ${savedTourney?.id ? "saved" : "created"}`,
           message: "The tourney data has been successfully saved.",
         });
         return savedTourney;
@@ -60,6 +66,8 @@ export function useSaveTourney() {
           message: "The tournament could not be saved.",
         });
         return null;
+      } finally {
+        await hideLoad();
       }
     },
     [
@@ -69,6 +77,7 @@ export function useSaveTourney() {
       hideLoad,
       showLoad,
       showToast,
+      updateTourney,
     ],
   );
 

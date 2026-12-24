@@ -53,6 +53,6 @@ export type Vote = {
   score: number;
   comment: string | null;
   user_id?: string | null;
-  submission_id?: string;
+  submission_id?: string | null;
   round_id?: string;
 };

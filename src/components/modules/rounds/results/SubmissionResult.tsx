@@ -1,4 +1,3 @@
-import type { Submission, Vote } from "../../../../models/types/tables.ts";
 import { cn } from "../../../../utils/styleUtils.ts";
 import { useBreakpoints } from "../../../../hooks/useBreakpoints.ts";
 import TTCard from "../../../primitives/TTCard.tsx";
@@ -11,26 +10,33 @@ import {
   platformYouTube,
 } from "../../../../models/types/MusicPlatform.ts";
 import TTAvatar from "../../../primitives/TTAvatar.tsx";
-import { MOCK_USERS } from "../../../../models/mockData/mockUsers.ts";
 import { findUser } from "../../../../utils/dataUtils.ts";
 import SubmissionResultVotes from "./SubmissionResultVotes.tsx";
 import { FaArrowUp } from "react-icons/fa";
+import type { SubmissionExtended } from "./RoundResults.tsx";
+import type { Round } from "../../../../models/types/tables.ts";
+import { useTourneyUsers } from "../../../../api/queries/tourneyUser/fetchTourneyUsers.ts";
 
 interface Props {
-  submission: Submission & { votes?: Vote[]; score?: number };
+  round: Round;
+  submission: SubmissionExtended;
   placement: number;
 }
-export default function SubmissionResult({ submission, placement }: Props) {
+export default function SubmissionResult({
+  round,
+  submission,
+  placement,
+}: Props) {
   const { isMobile } = useBreakpoints();
-  const tournamentUsers = React.useMemo(() => MOCK_USERS, []);
+  const { data: tourneyUsers } = useTourneyUsers(round.tourney_id);
 
   const platform = React.useMemo(() => {
     return getMusicPlatform(submission.platform) ?? platformYouTube;
   }, [submission.platform]);
 
   const submitter = React.useMemo(() => {
-    return findUser(submission.user_id, tournamentUsers);
-  }, [submission, tournamentUsers]);
+    return findUser(submission.user_id, tourneyUsers);
+  }, [submission, tourneyUsers]);
 
   const placementStyles: React.CSSProperties = React.useMemo(() => {
     switch (placement) {
@@ -118,7 +124,10 @@ export default function SubmissionResult({ submission, placement }: Props) {
         )}
 
         {(submission?.votes?.length ?? 0) > 0 && (
-          <SubmissionResultVotes votes={submission.votes} />
+          <SubmissionResultVotes
+            members={tourneyUsers ?? []}
+            votes={submission.votes}
+          />
         )}
       </div>
     </TTCard>

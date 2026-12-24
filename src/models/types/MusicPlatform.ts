@@ -1,5 +1,4 @@
 export type MusicPlatformKey = "youtube" | "spotify";
-export const allMusicPlatformKeys: MusicPlatformKey[] = ["youtube", "spotify"];
 
 export type MusicPlatform = {
   key: MusicPlatformKey;

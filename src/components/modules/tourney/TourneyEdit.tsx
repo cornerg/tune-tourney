@@ -78,7 +78,6 @@ export default function TourneyEdit({
             items={filteredRoundOptions}
             value={tourney?.round_count?.toString() ?? ""}
             onChange={(value) => {
-              console.log("onChange: ", value, typeof value);
               onEdit({ round_count: parseInt(value) });
             }}
           />
